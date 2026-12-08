@@ -1,0 +1,12 @@
+.staircase li:hover {
+  transform:
+    rotateY(var(--angle))
+    translateZ(calc(var(--depth) + 40px))
+    scale(1.05);
+}
+
+.staircase li:hover span {
+  box-shadow:
+    0 0 20px rgba(255,0,255,0.4),
+    0 0 40px rgba(0,255,255,0.3);
+}
