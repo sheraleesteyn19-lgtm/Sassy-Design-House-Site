@@ -1,0 +1,8 @@
+.texture::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("noise.png"); /* or base64 */
+  opacity: 0.03;
+  pointer-events: none;
+}
