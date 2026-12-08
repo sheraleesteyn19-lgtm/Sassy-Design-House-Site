@@ -1,0 +1,9 @@
+.room {
+  backdrop-filter: blur(12px);
+  background: rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.neon-edge {
+  box-shadow: 0 0 20px #ff00ff, 0 0 40px #00ffff;
+}
