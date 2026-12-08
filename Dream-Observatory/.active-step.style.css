@@ -1,0 +1,7 @@
+.staircase li.active span {
+  border: 1px solid rgba(255,0,150,0.6);
+
+  box-shadow:
+    0 0 25px rgba(255,0,150,0.5),
+    0 0 50px rgba(0,255,255,0.3);
+}
