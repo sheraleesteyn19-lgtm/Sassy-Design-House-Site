@@ -1,0 +1,10 @@
+.marble {
+  background: #0A0A0A; /* fallback */
+}
+
+@supports (backdrop-filter: blur(10px)) {
+  .marble {
+    background: rgba(10,10,10,0.7);
+    backdrop-filter: blur(10px);
+  }
+}
