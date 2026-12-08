@@ -1,0 +1,15 @@
+.silk {
+  background: linear-gradient(
+    120deg,
+    #5a0a1f 20%,
+    #8b1e3f 40%,
+    #5a0a1f 60%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 6s infinite linear;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
