@@ -1,0 +1,421 @@
+<!-- AMBIENT AUDIO + DAY/NIGHT LIGHTING ENGINE
+     Babylon.js Cinematic Environment System -->
+<script>
+/* MASTER WORLD ENGINE */
+
+const WorldEngine = {
+
+    time:0,
+
+    isNight:true,
+
+    weather:"clear",
+
+    currentRoom:"lobby",
+
+    musicVolume:0.55,
+
+    ambientVolume:0.75
+
+};
+/* GLOBAL LIGHTING */
+
+const hemiLight = new BABYLON.HemisphericLight( "hemiLight", 
+                                   
+new BABYLON.Vector3(0,1,0), scene);
+
+hemiLight.intensity = 0.7;
+
+hemiLight.diffuse = new BABYLON.Color3( 0.6, 0.7, 1);
+
+hemiLight.groundColor = new BABYLON.Color3( 0.08, 0.04, 0.1);
+
+/* MOON LIGHT */
+
+const moonLight = new BABYLON.DirectionalLight( "moonLight",
+
+new BABYLON.Vector3( -0.3, -1, -0.2), scene);
+
+moonLight.position = new BABYLON.Vector3( 40, 80, 40);
+
+moonLight.intensity = 1.4;
+
+moonLight.diffuse = new BABYLON.Color3( 0.6, 0.8, 1);
+
+/* SUN LIGHT */
+
+const sunLight = new BABYLON.DirectionalLight( "sunLight",
+
+new BABYLON.Vector3( -0.4, -1, 0.2), scene);
+
+sunLight.position = new BABYLON.Vector3(-40, 100, -40);
+
+sunLight.intensity = 0;
+
+sunLight.diffuse = new BABYLON.Color3(1, 0.85, 0.65);
+
+/* FOG SYSTEM */
+
+scene.fogMode = BABYLON.Scene.FOGMODE_EXP2;
+
+scene.fogDensity = 0.008;
+
+scene.fogColor = new BABYLON.Color3(0.05, 0.03, 0.08);
+
+/* SKYBOX */
+
+const skybox = BABYLON.MeshBuilder.CreateBox( "skyBox",
+
+{
+size:2000
+}, scene);
+
+const skyboxMat =bnew BABYLON.StandardMaterial( "skyBoxMat", scene);
+
+skyboxMat.backFaceCulling = false;
+
+skyboxMat.disableLighting = true;
+
+skybox.material = skyboxMat;
+
+/* AUDIO SYSTEM */
+
+const AudioEngine = { tracks:{},
+
+play(name){
+
+if(this.tracks[name]){
+
+this.tracks[name].play();
+
+     }
+
+},
+
+stop(name){
+
+if(this.tracks[name]){
+
+this.tracks[name].stop();
+
+  }
+
+},
+
+fadeIn(name,volume=1){
+
+const sound = this.tracks[name];
+
+if(!sound) return;
+
+sound.setVolume(0);
+
+sound.play();
+
+let v = 0;
+
+const fade = setInterval(()=>{ v += 0.02; sound.setVolume(v);
+
+if(v >= volume){
+
+clearInterval(fade);
+
+     }
+
+},100);
+
+},
+
+fadeOut(name){
+
+const sound = this.tracks[name];
+
+if(!sound) return;
+
+let v = sound.getVolume();
+
+const fade = setInterval(()=>{v -= 0.02;
+
+sound.setVolume(v);
+
+if(v <= 0){
+
+sound.stop();
+
+clearInterval(fade);
+
+}
+
+},100);
+
+}
+
+};
+
+/* ROOM AUDIO TRACKS */
+/* LOBBY AMBIENCE */
+
+AudioEngine.tracks.lobby = new BABYLON.Sound( "lobbyMusic", "audio/lobby-ambience.mp3", scene, null,
+
+{
+loop:true,
+autoplay:true,
+volume:0.45
+}
+
+);
+/* VELVET ROOM */
+
+AudioEngine.tracks.velvet = new BABYLON.Sound( "velvetMusic", "audio/fireplace-jazz.mp3", scene, null,
+
+{
+loop:true,
+autoplay:false,
+volume:0.5
+}
+
+);
+
+/* MUSIC ROOM */
+
+AudioEngine.tracks.musicRoom = new BABYLON.Sound( "musicRoomTrack", "audio/crystal-piano.mp3", scene, null,
+
+{
+loop:true,
+autoplay:false,
+volume:0.55
+
+}
+
+);
+
+/* WONDERLAND ROOM*/
+
+AudioEngine.tracks.wonderland = new BABYLON.Sound("wonderlandTrack", "audio/mad-hatter.mp3", scene, null,
+
+{
+loop:true,
+autoplay:false,
+volume:0.65
+}
+
+);
+
+/* FAIRY GARDEN */
+
+AudioEngine.tracks.fairy = new BABYLON.Sound( "fairyTrack", "audio/fairy-garden.mp3", scene, null,
+
+{
+loop:true,
+autoplay:false,
+volume:0.55
+}
+
+);
+/* DYNAMIC ROOM AUDIO SWITCHING */
+
+function switchRoomAudio(room){
+
+Object.keys(AudioEngine.tracks).forEach(track=>{
+
+AudioEngine.fadeOut(track);
+
+});
+
+setTimeout(()=>{
+
+AudioEngine.fadeIn(room);
+
+},1200);
+
+}
+/* NIGHT MODE */
+
+function enableNightMode(){
+
+WorldEngine.isNight = true;
+
+moonLight.intensity = 1.5;
+
+sunLight.intensity = 0;
+
+hemiLight.intensity = 0.65;
+
+scene.fogColor = new BABYLON.Color3(0.05, 0.03, 0.08);
+
+scene.clearColor = new BABYLON.Color4(0.01, 0.01, 0.03, 1);
+
+/* Neon boost */
+
+scene.meshes.forEach(mesh=>{
+
+if(mesh.material && mesh.material.emissiveColor){
+mesh.material.emissiveColor.scaleInPlace(1.08);
+
+}
+
+});
+
+}
+/* DAY MODE */
+
+function enableDayMode(){
+
+WorldEngine.isNight = false;
+
+moonLight.intensity = 0.1;
+
+sunLight.intensity = 1.6;
+
+hemiLight.intensity = 1.1;
+
+scene.fogColor = new BABYLON.Color3(0.75, 0.82,1);
+
+scene.clearColor = new BABYLON.Color4(0.7, 0.8, 1, 1);
+
+/* Reduce emissive */
+
+scene.meshes.forEach(mesh=>{
+
+If(mesh.material && mesh.material.emissiveColor){
+mesh.material.emissiveColor.scaleInPlace(0.92);
+
+}
+
+});
+
+}
+/* AUTO TIME CYCLE */
+
+let dayTimer = 0;
+
+scene.registerBeforeRender(()=>{
+
+dayTimer += engine.getDeltaTime() * 0.00002;
+
+/* Moon movement */
+
+moonLight.position.x = Math.sin(dayTimer) * 120;
+
+moonLight.position.z = Math.cos(dayTimer) * 120;
+
+/* Sun movement */
+
+sunLight.position.x = Math.sin(dayTimer + Math.PI) * 120;
+
+sunLight.position.z = Math.cos(dayTimer + Math.PI) * 120;
+
+});
+/* SWITCH EVERY 90 SECONDS */
+
+setInterval(()=>{
+
+if(WorldEngine.isNight){
+
+enableDayMode();
+
+}else{
+
+enableNightMode();
+
+}
+
+},90000);
+
+/* ROOM LIGHT PRESETS */
+
+function setRoomMood(room){
+
+switch(room){
+
+/* VELVET ROOM */
+
+case "velvet":
+
+scene.fogColor = new BABYLON.Color3( 0.09, 0.02, 0.02);
+
+hemiLight.diffuse = new BABYLON.Color3(0.5, 0.2, 0.2); break;
+
+/* MIRROR ROOM */
+
+case "mirror":
+
+scene.fogColor = new BABYLON.Color3( 0.8, 0.9, 1);
+
+hemiLight.diffuse = new BABYLON.Color3( 0.7, 0.8, 1); break;
+
+/* WONDERLAND */
+
+case "wonderland":
+
+scene.fogColor = new BABYLON.Color3( 0.15, 0.05, 0.08);
+
+hemiLight.diffuse = new BABYLON.Color3( 0.8, 0.4, 0.7); break;
+
+/* FAIRY ROOM */
+
+case "fairy":
+
+scene.fogColor = new BABYLON.Color3( 0.3, 0.25, 0.5);
+
+hemiLight.diffuse = new BABYLON.Color3( 0.7, 0.5, 1); break;}
+
+}
+/* THUNDER EFFECT */
+
+function magicalLightning(){
+
+const flash = new BABYLON.PointLight( "flash",
+
+new BABYLON.Vector3( 0, 40, 0), scene);
+
+flash.diffuse = new BABYLON.Color3( 0.6, 0.9, 1);
+
+flash.intensity = 12;vsetTimeout(()=>{
+
+flash.dispose();
+     
+},150);
+
+}
+/* RANDOM MAGIC EVENTS */
+
+setInterval(()=>{
+
+magicalLightning();
+
+},25000);
+/* NEON FLICKER ENGINE */
+
+function neonFlicker(light){
+
+setInterval(()=>{
+
+const original = light.intensity;
+
+light.intensity = original * 0.6;
+
+setTimeout(()=>{
+
+light.intensity = original; },100);
+
+},Math.random() * 8000 + 4000);
+
+}
+/* EXAMPLE NEON LIGHT */
+
+const neonPink = new BABYLON.PointLight( "pinkNeon",
+
+new BABYLON.Vector3( 5, 6, 0), scene);
+
+neonPink.diffuse = new BABYLON.Color3(1, 0.2, 0.8);
+
+neonPink.intensity = 4; neonFlicker(neonPink);
+
+/* INITIALIZE */
+
+enableNightMode();
+
+switchRoomAudio("lobby");
+
+</script>
