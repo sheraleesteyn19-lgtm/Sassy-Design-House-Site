@@ -3,21 +3,15 @@
   top: 0;
   width: 20%;
   height: 100%;
-
-  background: linear-gradient(
-    120deg,
-    #5a0a1f,
-    #8b1e3f,
-    #5a0a1f
-  );
+  background: linear-gradient(120deg,
+  #5a0a1f, #8b1e3f, #5a0a1f);
   background-size: 200% 100%;
   animation: shimmer 8s ease-in-out infinite;
 }
 
 .left { left: 0; }
 .right { right: 0; }
-
 @keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+0% { background-position: 200% 0; }
+100% { background-position: -200% 0; }
 }
