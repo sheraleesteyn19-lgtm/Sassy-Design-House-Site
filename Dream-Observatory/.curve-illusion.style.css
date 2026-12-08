@@ -1,0 +1,14 @@
+.staircase li {
+  --angle: calc(var(--i) * 18deg);
+  --depth: calc(var(--i) * -40px);
+
+  position: absolute;
+  top: calc(var(--i) * 70px);
+
+  transform:
+    rotateY(var(--angle))
+    translateZ(var(--depth));
+
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
