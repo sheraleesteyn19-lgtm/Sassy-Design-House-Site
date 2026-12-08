@@ -1,0 +1,32 @@
+#uiOverlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+#uiOverlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.glass-panel {
+  backdrop-filter: blur(14px);
+  background: rgba(10,10,20,0.6);
+
+  border: 1px solid rgba(0,255,255,0.2);
+  border-radius: 16px;
+
+  padding: 2rem;
+  color: white;
+  text-align: center;
+
+  box-shadow:
+    0 0 20px rgba(255,0,255,0.2),
+    0 0 40px rgba(0,255,255,0.1);
+}
