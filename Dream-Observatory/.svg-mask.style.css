@@ -1,0 +1,5 @@
+.lace {
+  mask-image: url("lace.svg");
+  -webkit-mask-image: url("lace.svg");
+  background: linear-gradient(pink, purple);
+}
