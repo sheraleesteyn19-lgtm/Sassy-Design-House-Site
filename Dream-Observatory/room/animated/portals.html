@@ -1,0 +1,276 @@
+<!-- ANIMATED ROOM PORTALS SYSTEM / Add this BELOW your staircase code -->
+<script>
+/* ROOM PORTAL SYSTEM */
+
+const portalRooms = [
+  
+  {
+    name:"Velvet Room",
+    color:new BABYLON.Color3(1,0.2,0.5),
+    position:new BABYLON.Vector3(14,4,0)
+  },
+
+  {
+    name:"Mirror Room",
+    color:new BABYLON.Color3(0.4,0.9,1),
+    position:new BABYLON.Vector3(-14,6,4)
+  },
+
+  {
+    name:"Music Room",
+    color:new BABYLON.Color3(1,0.8,0.2),
+    position:new BABYLON.Vector3(0,8,14)
+  },
+
+  {
+    name:"Wonderland",
+    color:new BABYLON.Color3(0.8,0.2,1),
+    position:new BABYLON.Vector3(0,10,-14)
+  },
+
+  {
+    name:"Moon Garden",
+    color:new BABYLON.Color3(0.3,1,0.7),
+    position:new BABYLON.Vector3(10,12,10)
+  }
+
+];
+/* CREATE PORTALS */
+
+portalRooms.forEach((room,index)=>{
+  
+/* PORTAL RING */
+
+  const portal = BABYLON.MeshBuilder.CreateTorus("portal"+index,
+
+  {
+    diameter:3.5,
+    thickness:0.18,
+    tessellation:128
+  }, scene
+
+);
+
+  portal.position = room.position;
+
+/* PORTAL MATERIAL */
+
+  const portalMat = new BABYLON.StandardMaterial("portalMat"+index, scene
+
+);
+
+  portalMat.emissiveColor = room.color;
+
+  portalMat.disableLighting = false;
+
+  portal.material = portalMat;
+
+/* INNER ENERGY DISC */
+
+  const energy = BABYLON.MeshBuilder.CreateDisc("energy"+index,
+
+  {
+    radius:1.5,
+    essellation:64
+  }, scene
+
+);
+
+  energy.position = room.position;
+
+  energy.rotation.y = Math.PI / 2;
+
+/* ENERGY MATERIAL */
+
+  const energyMat = new BABYLON.StandardMaterial("energyMat"+index, scene);
+
+  energyMat.emissiveColor = room.color;
+
+  energyMat.alpha = 0.55;
+
+  energy.material = energyMat;
+
+/* PORTAL LIGHT */
+
+  const portalLight = new BABYLON.PointLight("portalLight"+index, room.Position, scene);
+
+  portalLight.diffuse = room.color;
+
+  portalLight.intensity = 45;
+
+/* FLOATING PARTICLES */
+
+  const particleSystem = new BABYLON.ParticleSystem("particles"+index, 2000, scene);
+
+  particleSystem.particleTexture = new BABYLON.Texture("https://playground.babylonjs.com/textures/flare.png",
+  scene);
+
+  particleSystem.emitter = portal;
+
+  particleSystem.minEmitBox = new BABYLON.Vector3(-1,-1,-1);
+
+  particleSystem.maxEmitBox = new BABYLON.Vector3(1,1,1);
+
+  particleSystem.color1 = new BABYLON.Color4(
+  room.color.r, room.color.g, room.color.b, 1);
+
+  particleSystem.color2 = new BABYLON.Color4(1, 1, 1, 1);
+
+  particleSystem.minSize = 0.08;
+  particleSystem.maxSize = 0.25;
+
+  particleSystem.minLifeTime = 0.3;
+  particleSystem.maxLifeTime = 1.8;
+
+  particleSystem.emitRate = 600;
+
+  particleSystem.blendMode = BABYLON.ParticleSystem.BLENDMODE_ADD;
+
+  particleSystem.gravity = new BABYLON.Vector3(0,0,0);
+
+  particleSystem.direction1 = new BABYLON.Vector3(-1,1,-1);
+
+  particleSystem.direction2 = new BABYLON.Vector3(1,1,1);
+
+  particleSystem.minAngularSpeed = 0;
+  particleSystem.maxAngularSpeed = Math.PI;
+
+  particleSystem.minEmitPower = 0.2;
+  particleSystem.maxEmitPower = 1;
+
+  particleSystem.updateSpeed = 0.01;
+
+  particleSystem.start();
+
+/* PORTAL LABEL */
+
+  const plane = BABYLON.MeshBuilder.CreatePlane("label"+index,
+
+    {
+      width:4,
+      height:1
+    }, scene
+);
+
+  plane.position = room.position.add( new BABYLON.Vector3(0,-2.5,0));
+
+  plane.billboardMode = BABYLON.Mesh.BILLBOARDMODE_ALL;
+
+/* DYNAMIC TEXTURE */
+
+  const texture = new BABYLON.DynamicTexture("dynamicTexture"+index,
+
+  {
+    width:512,
+    height:128
+  }, scene, false);
+
+  texture.hasAlpha = true;
+
+  texture.drawText( room.name, 80, 85,"bold 52px Cinzel", "white", "transparent");
+
+  const labelMat = new BABYLON.StandardMaterial("labelMat"+index, scene);
+
+  labelMat.diffuseTexture = texture;
+
+  labelMat.emissiveColor = new BABYLON.Color3(1,1,1);
+
+  labelMat.opacityTexture = texture;
+
+  plane.material = labelMat;
+
+/* PORTAL ANIMATION */
+
+  scene.registerBeforeRender(()=>{
+
+  const time = performance.now() * 0.001;
+
+/* ROTATION */
+
+  portal.rotation.z += 0.01;
+
+  energy.rotation.z -= 0.015;
+
+/* FLOAT */
+
+  portal.position.y = room.position.y + Math.sin(time + index) * 0.25;
+
+  energy.position.y = portal.position.y;
+
+  plane.position.y = portal.position.y - 2.5;
+
+/* PULSE */
+
+  const pulse = 1 + Math.sin(time * 3) * 0.08;
+
+  portal.scaling = new BABYLON.Vector3( pulse, pulse, pulse);
+
+/* ENERGY ALPHA */
+
+  energyMat.alpha = 0.35 + Math.sin(time * 4) * 0.15;
+
+/* LIGHT FLICKER */
+
+  portalLight.intensity = 40 + Math.sin(time * 5 + index) * 8;
+
+});
+
+/* INTERACTION */
+
+  portal.actionManager = new BABYLON.ActionManager(scene);
+
+  portal.actionManager.registerAction(
+
+  new BABYLON.ExecuteCodeAction(
+
+  BABYLON.ActionManager.OnPointerOverTrigger, ()=>{
+
+  portal.scaling = new BABYLON.Vector3(1.2,1.2,1.2);
+
+  portalLight.intensity = 80; canvas.style.cursor = "pointer";}
+
+  )
+
+);
+
+  portal.actionManager.registerAction(
+
+  new BABYLON.ExecuteCodeAction(
+
+  BABYLON.ActionManager.OnPointerOutTrigger, ()=>{
+
+  portal.scaling = new BABYLON.Vector3(1,1,1);
+
+  portalLight.intensity = 45; canvas.style.cursor = "default";}
+
+  )
+
+);
+
+/* CLICK TO ENTER ROOM */
+
+  portal.actionManager.registerAction(
+
+  new BABYLON.ExecuteCodeAction(
+
+  BABYLON.ActionManager.OnPickTrigger, ()=>{
+
+/* CAMERA ANIMATION */
+
+  BABYLON.Animation.CreateAndStartAnimation("cameraMove", camera, "target", 60, 120,
+
+  camera.Target, room position, BABYLON.Animation.ANIMATIONLOOPMODE_CONSTANT );
+
+/* ROOM TITLE UPDATE */
+
+roomTitle.innerText = room.name;
+
+roomDescription.innerText = "Entering " + room.name + "... Portal activated.";}
+
+)
+
+);
+
+});
+
+</script>
