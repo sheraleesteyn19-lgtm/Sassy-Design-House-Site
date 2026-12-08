@@ -1,0 +1,430 @@
+<!-- CODED GLASS NAVIGATION BUTTON SYSTEM -->
+<style>
+
+.portal-navigation{
+     position: fixed;
+     left: 40px;
+     top: 50%;
+     transform: translateY(-50%);
+     display: flex;
+     flex-direction: column;
+     gap: 18px;
+     z-index: 9000;
+}
+
+/* BUTTON BASE */
+
+.portal-btn{
+     position: relative;
+     width: 85px;
+     height: 85px;
+     border-radius: 26px;
+     border:
+    1px solid rgba(255,255,255,.12);
+     background: linear-gradient(145deg,
+          rgba(255,255,255,.10),
+          rgba(255,255,255,.03)
+);
+
+backdrop-filter: blur(18px);
+  overflow: hidden;
+  cursor: pointer;
+  transition: .45s;
+     display: flex;
+     align-items: center;
+    justify-content: center;
+     box-shadow:
+          0 0 25px rgba(0,255,255,.12),
+    inset 0 0 15px rgba(255,255,255,.04);
+
+}
+/* BUTTON HOVER */
+
+.portal-btn:hover{
+     transform:
+         translateX(12px)
+         scale(1.08);
+     box-shadow:
+          0 0 35px rgba(0,255,255,.25),
+          0 0 80px rgba(255,79,216,.18);
+}
+/* ICON STYLE */
+
+.portal-icon{
+     font-size: 1.9rem;
+     z-index: 2;
+     filter: drop-shadow(
+          0 0 12px rgba(255,255,255,.4)
+    );
+}
+/* SHIMMER */
+
+.portal-btn::before{
+     content:"";
+     position: absolute;
+     width: 180%;
+    height: 60px;
+     background:
+          linear-gradient(90deg, transparent,
+          rgba(255,255,255,.16), transparent
+);
+
+transform: rotate(-25deg);
+animation: buttonShimmer 5s linear infinite;
+
+}
+
+@keyframes buttonShimmer{
+     
+     from{
+          transform:
+               translateX(-120%;
+               rotate(-25deg);
+}
+
+    to{
+         transform:
+              translateX(120%)
+              rotate(-25deg);
+  }
+
+}
+/* LABEL */
+
+.portal-label{
+     position: absolute;
+     left: 110px;
+     white-space: nowrap;
+     padding:12px 18px;
+     border-radius:18px;
+     background: rgba(10,10,20,.82);
+     border: 1px solid rgba(255,255,255,.08);
+     backdrop-filter: blur(10px);
+     opacity: 0;
+     transform: translateX(-10px);
+     transition: .4s;
+     color: white;
+     font-family:'Poppins',sans-serif;
+     pointer-events: none;
+
+}
+
+.portal-btn:hover .portal-label{
+     opacity:v1;
+     transform: translateX(0px);
+
+}
+/* ACTIVE BUTTON */
+
+.portal-btn.active{
+     border: 1px solid rgba(0,255,255,.5);
+     box-shadow:
+          0 0 35px rgba(0,255,255,.35),
+          0 0 100px rgba(255,79,216,.2);
+}
+/* GLOW COLORS */
+
+.home-btn{
+     background: linear-gradient(145deg,
+                rgba(0,255,255,.18),
+                rgba(255,255,255,.03)
+  );
+
+}
+
+.music-btn{
+     background: linear-gradient(145deg,
+                rgba(255,0,180,.18),
+                rgba(255,255,255,.03)
+   );
+}
+
+.velvet-btn{
+     background:
+          linear-gradient(
+               145deg,
+               rgba(180,0,0,.18),
+               rgba(255,255,255,.03)
+     );
+}
+
+.mirror-btn{
+     background: linear-gradient(145deg,
+          rgba(180,220,255,.18), 
+          rgba(255,255,255,.03)
+    );
+}
+
+.wonderland-btn{
+     background: linear-gradient(145deg,
+               rgba(180,120,255,.18),
+               rgba(255,255,255,.03)
+    );
+}
+/* MINI PARTICLES */
+
+.portal-particle{
+     position: absolute;
+     width: 6px;
+     height: 6px;
+     border-radius: 50%;
+     background: white;
+     opacity: .5;
+     animation: particleFloat 4s infinite ease-in-out;
+}
+
+@keyframes particleFloat{ 0%{
+     transform:
+          translateY(0px)
+          scale(.8);
+     opacity: 0;
+    }
+
+    50%{
+         opacity: 1;
+    }
+
+    100%{
+         transform:
+              translateY(-40px)
+              scale(1.4);
+         opacity: 0;
+    }
+}
+/* MOBILE */
+
+@media(max-width:900px){
+     .portal-navigation{
+          left: 50%;
+          bottom: 20px;
+          top: auto;
+          transform:
+        translateX(-50%);
+          flex-direction: row;
+    }
+
+    .portal-label{
+     display:none;
+    }
+
+}
+
+</style>
+
+<div class="portal-navigation" />
+
+    <div class="portal-btn home-btn active" onclick="enterRoom('lobby')">
+
+         <div class="portal-icon">✦</div>
+
+        <div class="portal-label">Mansion Lobby</div>
+
+    </div>
+
+    <div class="portal-btn velvet-btn" onclick="enterRoom('velvet')" />
+
+        <div class="portal-icon">🕯</div>
+
+        <div class="portal-label">Velvet Room</div>
+
+    </div>
+
+    <div class="portal-btn music-btn" onclick="enterRoom('music')" />
+
+        <div class="portal-icon">🎼</div>
+
+        <div class="portal-label">Music Lounge</div>
+
+    </div>
+
+    <div class="portal-btn mirror-btn" onclick="enterRoom('mirror')" />
+
+        <div class="portal-icon">🪞</div>
+
+        <div class="portal-label">Mirror Realm</div>
+
+    </div>
+
+    <div class="portal-btn wonderland-btn" onclick="enterRoom('wonderland')">
+
+        <div class="portal-icon">♠</div>
+
+        <div class="portal-label">Wonderland Bar</div>
+
+    </div>
+
+</div>
+
+<script>
+
+const roomData = {
+
+lobby:{
+
+cameraPosition:new BABYLON.Vector3(0,6,-18),
+
+fogColor:new BABYLON.Color3(0.04, 0.03, 0.08),
+
+music:"lobby"
+
+},
+
+velvet:{
+
+cameraPosition:new BABYLON.Vector3(28,5,-12),
+
+fogColor:new BABYLON.Color3(0.08, 0.02, 0.02),
+
+music:"velvet"
+
+ },
+
+music:{
+
+cameraPosition:new BABYLON.Vector3(-20,6,18),
+
+fogColor:new BABYLON.Color3(0.04, 0.03, 0.12),
+
+music:"musicRoom"
+
+},
+
+mirror:{
+
+cameraPosition:new BABYLON.Vector3(12,8,30),
+
+fogColor:new BABYLON.Color3(0.8, 0.9, 1),
+
+music:"fairy"
+
+ },
+
+wonderland:{
+
+cameraPosition:new BABYLON.Vector3(-35,7,12),
+
+fogColor:new BABYLON.Color3(0.15, 0.04, 0.08),
+
+music:"wonderland"
+
+    }
+
+};
+
+function enterRoom(room){
+
+const data = roomData[room];
+
+if(!data) return;
+
+if(window.triggerPortalTransition){triggerPortalTransition();
+
+}
+
+BABYLON.Animation.CreateAndStartAnimation("camMove", camera,
+
+"position", 60, 120, camera.Position, data.cameraPosition,
+
+BABYLON.Animation.ANIMATIONLOOPMODE_CONSTANT
+
+ );
+
+scene.fogColor = data.fogColor;
+
+if(window.switchRoomAudio){
+
+switchRoomAudio(data.music
+      );
+
+}
+
+    document
+    .querySelectorAll(".portal-btn")
+    .forEach(btn=>{
+
+     btn.classList.remove("active");
+
+    });
+
+    event.currentTarget.classList.add("active");
+
+    cinematicRoomTitle(room);
+
+}
+   
+
+function cinematicRoomTitle(room){
+
+const existing = document.querySelector(".room-title");
+
+if(existing){
+
+existing.remove();
+
+}
+
+const title = document.createElement("div");
+
+title.className = "room-title";
+
+title.innerHTML = room.toUpperCase();
+
+document.body.appendChild(title);
+
+Object.assign( title.style, {
+
+position:"fixed", top:"50%", left:"50%",
+
+transform: "translate(-50%,-50%)", fontSize:"4rem",
+
+fontFamily:"Cinzel", letterSpacing:"8px",
+
+color:"#f4d48d", textShadow: "0 0 30px rgba(255,215,120,.5)",
+
+zIndex:"999999", opacity:"0", transition:"1s"
+
+   }
+
+);
+
+setTimeout(()=>{ title.style.opacity = "1";
+
+},50);
+
+setTimeout(()=>{ title.style.opacity = "0";
+
+},1800);
+
+setTimeout(()=>{ title.remove();
+
+},3000);
+
+}
+
+document.querySelectorAll(".portal-btn").forEach(button=>{
+
+setInterval(()=>{
+
+const particle = document.createElement("div");
+
+particle.className = "portal-particle";
+
+particle.style.left = Math.random()*80 + "px";
+
+particle.style.bottom = "10px";
+
+particle.style.background = `hsl(${Math.random()*360}, 100%,75%)`;
+
+button.appendChild(particle);
+
+setTimeout(()=>{
+
+particle.remove();
+
+     },4000);
+
+},900);
+
+});
+
+</script>
