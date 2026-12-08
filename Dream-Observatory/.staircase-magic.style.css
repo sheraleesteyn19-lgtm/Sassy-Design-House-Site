@@ -1,0 +1,14 @@
+.staircase {
+  position: fixed;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  perspective: 1000px;
+}
+
+.staircase ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
