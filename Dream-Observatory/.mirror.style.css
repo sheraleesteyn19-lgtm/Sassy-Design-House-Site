@@ -1,0 +1,4 @@
+.mirror {
+  backdrop-filter: blur(8px) brightness(1.2);
+  background: rgba(255,255,255,0.08);
+}
