@@ -1,0 +1,8 @@
+.room {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #0A0A0A;
+  color: white;
+  font-family: 'Playfair Display', serif;
+}
