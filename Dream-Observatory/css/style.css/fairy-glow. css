@@ -1,0 +1,28 @@
+/* OPTIONAL FAIRY GLOW OVERLAY */
+
+.magic-overlay{
+position: absolute;
+inset: 0;
+pointer-events: none;
+background:
+radial-gradient( circle at center,
+rgba(255,255,255,.02),
+rgba(255,255,255,0)
+);
+mix-blend-mode: screen;
+animation:
+overlayPulse 8s ease-in-out infinite;
+
+}
+
+@keyframes overlayPulse{
+0%,100%{
+opacity:.4;
+
+}
+
+50%{
+opacity:.9;
+
+  }
+}
