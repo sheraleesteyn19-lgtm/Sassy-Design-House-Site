@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Sassy Software Design House | App Museum</title>
+  
+  <title>Sassy Design House | App Store Museum!</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
-
+  <link href="https://cdn.babylonjs.com/babylon.js" />
+  
   <style>
 
     *{
@@ -29,19 +31,11 @@
       display:block;
     }
 
-    /* =========================
-       MAIN UI OVERLAY
-    ==========================*/
-
     .museum-ui{
       position:absolute;
       inset:0;
       pointer-events:none;
     }
-
-    /* =========================
-       TITLE
-    ==========================*/
 
     .museum-title{
       position:absolute;
@@ -69,35 +63,24 @@
       letter-spacing:2px;
     }
 
-    /* =========================
-       APP PANELS
-    ==========================*/
-
     .app-panel{
       position:absolute;
       width:300px;
       padding:22px;
       border-radius:24px;
-
       background:rgba(255,255,255,.06);
-
       backdrop-filter:blur(14px);
-
       border:1px solid rgba(255,255,255,.15);
-
       box-shadow:
       0 0 25px rgba(180,120,255,.18),
       inset 0 0 20px rgba(255,255,255,.05);
-
       pointer-events:auto;
-
       transition:.4s;
     }
 
     .app-panel:hover{
       transform:translateY(-8px) scale(1.02);
-
-      box-shadow:
+     box-shadow:
       0 0 40px rgba(200,120,255,.4),
       0 0 80px rgba(120,220,255,.2);
     }
@@ -116,10 +99,6 @@
       margin-bottom:16px;
     }
 
-    /* =========================
-       BUTTONS
-    ==========================*/
-
     .btn-group{
       display:flex;
       gap:10px;
@@ -130,34 +109,24 @@
       padding:10px 18px;
       border:none;
       border-radius:14px;
-
       background:linear-gradient(
       135deg,
       #7f3fff,
       #00d9ff);
-
       color:white;
       font-weight:600;
       cursor:pointer;
-
       transition:.3s;
-
       box-shadow:
       0 0 20px rgba(127,63,255,.4);
-
       font-family:'Poppins',sans-serif;
     }
 
     .museum-btn:hover{
       transform:scale(1.06);
-
       box-shadow:
       0 0 30px rgba(127,63,255,.8);
     }
-
-    /* =========================
-       POSITIONS
-    ==========================*/
 
     .creatorverse{
       left:80px;
@@ -177,10 +146,6 @@
       text-align:center;
     }
 
-    /* =========================
-       FLOATING PARTICLES
-    ==========================*/
-
     .particles{
       position:absolute;
       inset:0;
@@ -192,35 +157,27 @@
       width:4px;
       height:4px;
       border-radius:50%;
-
       background:white;
-
       animation:float 10s linear infinite;
       opacity:.5;
     }
 
     @keyframes float{
-
       from{
         transform:translateY(100vh) scale(0);
       }
-
+      
       to{
         transform:translateY(-100vh) scale(1.4);
       }
 
     }
 
-    /* =========================
-       GLOW BORDERS
-    ==========================*/
-
     .corner-glow{
       position:absolute;
       inset:0;
       border-radius:24px;
       padding:1px;
-
       background:linear-gradient(
       135deg,
       rgba(255,215,100,.5),
@@ -233,7 +190,6 @@
 
       -webkit-mask-composite:xor;
       mask-composite:exclude;
-
       pointer-events:none;
     }
 
@@ -242,27 +198,18 @@
   
 <body>
 
-  <!-- =========================
-       BABYLON CANVAS
-  ==========================-->
-
-  <canvas id="renderCanvas"></canvas>
-
-  <!-- =========================
-       UI OVERLAY
-  ==========================-->
+  <canvas id="renderCanvas">Babylon Canvas</canvas>
 
   <div class="museum-ui">
 
-    <!-- TITLE -->
-
     <div class="museum-title">
-      <h1>APP MUSEUM</h1>
       
-      <p>Sassy Software Design House</p>
+      <h1>APP STORE MUSEUM</h1>
+      
+      <p>
+      Apps Hitting The Museum Soon! 
+      </p>
     </div>
-
-    <!-- CREATOR VERSE -->
 
     <div class="app-panel creatorverse">
 
@@ -271,89 +218,67 @@
       <h2>Creator Verse</h2>
 
       <p>
-        A creator universe where storytelling,
+        A creator's universe where storytelling,
         fantasy worlds, immersive interaction,
-        and creator identity merge into one
+        and Artist's identity merge into one
         cinematic experience.
       </p>
 
       <div class="btn-group">
 
-        <button class="museum-btn">
-          Basic Plan
-        </button>
+        <button class="museum-btn">Test Plan</button>
 
-        <button class="museum-btn">
-          Premium
-        </button>
+        <button class="museum-btn">Basic Subscription Plan</button>
 
-        <button class="museum-btn">
-          Enter App
-        </button>
+        <button class="museum-btn">Enter App</button>
 
       </div>
 
     </div>
 
-    <!-- CODED GLASS -->
-
-    <div class="app-panel codedglass">
+    <div class="app-panel coded glass album">
 
       <div class="corner-glow"></div>
 
       <h2>Coded Glass</h2>
 
       <p>
-        A luxury interface framework powered
-        by glassmorphism, neon reflections,
+        A luxury interface framework dev code album 
+        powered by glassmorphism, neon reflections,
         cinematic motion systems and immersive UI.
       </p>
 
       <div class="btn-group">
 
-        <button class="museum-btn">
-          UI Pack
-        </button>
+        <button class="museum-btn">UI Pack</button>
 
-        <button class="museum-btn">
-          Studio Pack
-        </button>
+        <button class="museum-btn">Studio Pack</button>
 
-        <button class="museum-btn">
-          Download
-        </button>
+        <button class="museum-btn">Download</button>
 
       </div>
 
     </div>
 
-    <!-- STORY PANEL -->
-
     <div class="app-panel story-panel">
 
       <div class="corner-glow"></div>
 
-      <h2>The Museum Story</h2>
+      <h2>The App Museum Story</h2>
 
       <p>
-        Every application inside this museum
-        carries a piece of imagination,
+        Every application inside this app store
+        museum carries a piece of imagination,
         emotion, architecture and code.
         Each creation was built not simply
-        as software, but as a living world.
+        as software, but as a living world for all.
       </p>
 
     </div>
 
-    <!-- PARTICLES -->
-
     <div class="particles" id="particles"></div>
 
   </div>
-
-  <!-- =========================
-       BABYLON.JS
-  ==========================-->
 
   <script src="https://cdn.babylonjs.com/babylon.js"></script>
 
@@ -367,92 +292,50 @@
 
     const scene = new BABYLON.Scene(engine);
 
-      /* =========================
-         CAMERA
-      ==========================*/
-
-      const camera = new BABYLON.FreeCamera(
-        "camera",
-      new BABYLON.Vector3(0,5,-18),
-        scene
+      const camera = new BABYLON.FreeCamera("camera",
+      new BABYLON.Vector3(0,5,-18), scene
       );
 
       camera.setTarget(BABYLON.Vector3.Zero());
 
       camera.attachControl(canvas,true);
 
-      /* =========================
-         LIGHTS
-      ==========================*/
-
-      const hemiLight = new BABYLON.HemisphericLight(
-        "hemi",
-      new BABYLON.Vector3(0,1,0),
-        scene
+      const hemiLight = new BABYLON.HemisphericLight("hemi",
+      new BABYLON.Vector3(0,1,0), scene
       );
 
       hemiLight.intensity = 0.9;
 
-      const pointLight = new BABYLON.PointLight(
-        "point",
-      new BABYLON.Vector3(0,8,0),
-        scene
+      const pointLight = new BABYLON.PointLight("point",
+      new BABYLON.Vector3(0,8,0), scene
       );
 
-      pointLight.diffuse =
-      new BABYLON.Color3(0.7,0.2,1);
+      pointLight.diffuse = new BABYLON.Color3(0.7,0.2,1);
 
       pointLight.intensity = 50;
 
-      /* =========================
-         FLOOR
-      ==========================*/
-
-      const floor = BABYLON.MeshBuilder.CreateGround(
-        "floor",
-        {
-          width:50,
-          height:50
-        },
-        scene
+      const floor = BABYLON.MeshBuilder.CreateGround("floor",
+        {width:50, height:50}, scene
       );
 
-      const floorMat =
-      new BABYLON.StandardMaterial(
-        "floorMat",
-        scene
+      const floorMat = new BABYLON.StandardMaterial("floorMat", scene
       );
 
-      floorMat.diffuseColor =
-      new BABYLON.Color3(0.1,0.05,0.1);
+      floorMat.diffuseColor = new BABYLON.Color3(0.1,0.05,0.1);
 
       floorMat.specularPower = 128;
 
-      floorMat.reflectionTexture =
-      new BABYLON.MirrorTexture(
-        "mirror",
-        1024,
-        scene,
-        true
+      floorMat.reflectionTexture = new BABYLON.MirrorTexture("mirror",
+        1024, scene, true
       );
 
       floor.material = floorMat;
 
-      /* =========================
-         WALLS
-      ==========================*/
-
       for(let i=0;i<10;i++){
 
         const frame =
-        BABYLON.MeshBuilder.CreateBox(
-          "frame",
-          {
-            width:4,
-            height:5,
-            depth:0.3
-          },
-          scene
+        BABYLON.MeshBuilder.CreateBox("frame",
+          {width:4, height:5, depth:0.3}, scene
         );
 
         frame.position.x = -18;
@@ -460,35 +343,21 @@
         frame.position.z = i * 5 - 22;
 
         const frameMat =
-        new BABYLON.StandardMaterial(
-          "frameMat",
-          scene
+        new BABYLON.StandardMaterial("frameMat", scene
         );
 
-        frameMat.diffuseColor =
-        new BABYLON.Color3(0.2,0,0.1);
+        frameMat.diffuseColor = new BABYLON.Color3(0.2,0,0.1);
 
-        frameMat.emissiveColor =
-        new BABYLON.Color3(0.3,0.1,0.4);
+        frameMat.emissiveColor = new BABYLON.Color3(0.3,0.1,0.4);
 
         frame.material = frameMat;
 
       }
 
-      /* =========================
-         FLOATING CRYSTALS
-      ==========================*/
-
       for(let i=0;i<20;i++){
 
-        const crystal =
-        BABYLON.MeshBuilder.CreatePolyhedron(
-          "crystal",
-          {
-            type:2,
-            size:0.5
-          },
-          scene
+        const crystal = BABYLON.MeshBuilder.CreatePolyhedron("crystal",
+          {type:2, size:0.5}, scene
         );
 
         crystal.position = new BABYLON.Vector3(
@@ -497,17 +366,12 @@
           Math.random()*20-10
         );
 
-        const crystalMat =
-        new BABYLON.StandardMaterial(
-          "crystalMat",
+        const crystalMat = new BABYLON.StandardMaterial("crystalMat",
           scene
         );
 
-        crystalMat.emissiveColor =
-        new BABYLON.Color3(
-          Math.random(),
-          0.5,
-          1
+        crystalMat.emissiveColor = new BABYLON.Color3(Math.random(),
+          0.5, 1
         );
 
         crystal.material = crystalMat;
@@ -522,16 +386,11 @@
 
       }
 
-      /* =========================
-         FOG
-      ==========================*/
-
       scene.fogMode = BABYLON.Scene.FOGMODE_EXP;
 
       scene.fogDensity = 0.015;
 
-      scene.fogColor =
-      new BABYLON.Color3(0.03,0.01,0.04);
+      scene.fogColor = new BABYLON.Color3(0.03,0.01,0.04);
 
       return scene;
 
@@ -547,28 +406,20 @@
     engine.resize();
     });
 
-    /* =========================
-       PARTICLES
-    ==========================*/
-
-    const particleContainer =
-    document.getElementById("particles");
+    const particleContainer = document.getElementById("particles");
 
     for(let i=0;i<60;i++){
 
-      const particle =
-      document.createElement("div");
+      const particle = document.createElement("div");
 
       particle.classList.add("particle");
 
-      particle.style.left =
-      Math.random()*100+"%";
+      particle.style.left = Math.random()*100+"%";
 
       particle.style.animationDuration =
       (Math.random()*10+5)+"s";
 
-      particle.style.opacity =
-      Math.random();
+      particle.style.opacity = Math.random();
 
       particleContainer.appendChild(particle);
 
