@@ -1,0 +1,399 @@
+<!-- HOLOGRAPHIC DASHBOARD WIDGET System, Add BELOW your Babylon.js lobby scene -->
+<style>
+/* HOLOGRAPHIC DASHBOARD */
+
+.holo-dashboard{
+     position: absolute;
+     top: 50%;
+     right: 40px;
+     transform: translateY(-50%);
+     width: 380px;
+     display: flex;
+     flex-direction: column;
+     gap: 22px;
+     z-index: 50;
+}
+
+.holo-widget{
+     position: relative;
+     overflow: hidden;
+     padding: 22px;
+     border-radius: 28px;
+     background: linear-gradient(145deg,
+                 rgba(255,255,255,.08),
+                 rgba(255,255,255,.03)
+     );
+     backdrop-filter: blur(18px);
+     border: 1px solid rgba(255,255,255,.12);
+     box-shadow: 0 0 40px rgba(0,255,255,.12),
+     inset 0 0 25px rgba(255,255,255,.04);
+     transition: .5s;
+}
+
+.holo-widget::before{
+     content:"";
+     position: absolute;
+     inset: -2px;
+     border-radius: 30px;
+     padding: 2px;
+     background: linear-gradient(135deg,
+    #00f0ff, #ff4fd8, #7dffb3);
+     -webkit-mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+     -webkit-mask-composite: xor; 
+     mask-composite: exclude;
+     opacity:.6;
+}
+
+.holo-widget:hover{
+     transform:
+          translateY(-6px)
+          scale(1.02);
+     box-shadow: 0 0 60px rgba(0,255,255,.25),
+          0 0 100px rgba(255,79,216,.18);
+}
+
+.widget-title{
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     margin-bottom: 18px;
+}
+
+.widget-title h3{
+     font-family:'Cinzel',serif;
+     color: #f6d48d;
+     font-size: 1.1rem;
+     letter-spacing: 2px;
+}
+
+.widget-status{
+     width: 10px;
+     height: 10px;
+     border-radius: 50%;
+     background: #6cffb1;
+     box-shadow: 0 0 15px #6cffb1;
+     animation: pulse 2s infinite;
+}
+
+@keyframes pulse{
+     0%{
+          transform: scale(1);
+          opacity: 1;
+ }
+
+     50%{
+          transform: scale(1.5);
+          opacity: .5;
+ L }
+
+     100%{
+          transform: scale(1);
+          opacity: 1;
+ }
+
+}
+
+.holo-stat{
+     font-size: 2.8rem;
+     font-weight: 700;
+     background: linear-gradient(135deg,
+    #00e5ff, #ff69f8);
+     -webkit-background-clip: text;
+     -webkit-text-fill-color: transparent;
+     margin-bottom: 10px;
+}
+
+.holo-sub{
+     color: #d6d6d6;
+     line-height: 1.7;
+     font-size: .95rem;
+}
+
+.graph{
+     display: flex;
+     align-items: flex-end;
+     gap: 10px;
+     margin-top: 20px;
+     height: 90px;
+}
+
+.bar{
+     flex: 1;
+     border-radius: 20px 20px 8px 8px;
+     background: linear-gradient(to top, #00e5ff, #ff4fd8);
+     animation: bounce 4s infinite ease-in-out;
+}
+     .bar: nth-child(1){height: 40%;}
+     .bar: nth-child(2){height: 80%;}
+     .bar: nth-child(3){height: 55%;} 
+     .bar: nth-child(4){height: 100%;}
+     .bar: nth-child(5){height: 65%;}
+     
+     @keyframes bounce{
+          0%,100%{
+          transform: scaleY(1);
+     }
+          50%{
+          transform: scaleY(1.08);
+     }
+}
+
+.energy-ring{
+     position: relative;
+     width: 120px;
+     height: 120px;
+     margin: 20px auto;
+     border-radius:50%;
+     border: 2px solid rgba(255,255,255,.08);
+     display: flex;
+     align-items:÷center;
+     justify-content: center;
+}
+
+.energy-ring::before{
+     content:"";
+     position: absolute;
+     inset: -10px;
+     border-radius: 50%;
+     border: 2px dashed rgba(0,255,255,.3);
+     animation: spin 12s linear infinite;
+}
+
+.energy-ring::after{
+     content:"";
+     position: absolute;
+     inset: 8px;
+     border-radius: 50%;
+     border: 2px dashed rgba(255,79,216,.3);
+     animation: spinReverse 10s linear infinite;
+}
+
+@keyframes spin{
+     from{
+          transform: rotate(0deg);
+ }
+     to{
+          transform: rotate(360deg);
+ }
+}
+
+@keyframes spinReverse{
+     from{
+          transform: rotate(360deg);
+ }
+
+     to{
+          transform: rotate(0deg);
+   }
+}
+
+.energy-core{
+     width: 45px;
+     height: 45px;
+     border-radius: 50%;
+     background: radial-gradient(circle, #00f0ff, #ff4fd8);
+     box-shadow: 0 0 30px rgba(0,255,255,.8);
+}
+
+.activity-list{
+     display: flex;
+     flex-direction: column;
+     gap: 14px;
+     margin-top: 18px;
+}
+
+.activity-item{
+     display: flex;
+     lign-items: center;
+     gap: 12px;
+     padding: 12px;
+     border-radius: 16px;
+     background: rgba(255,255,255,.04);
+}
+
+.activity-dot{
+     width: 12px;
+     height: 12px;
+     border-radius: 50%;
+     background: #00f0ff;
+     box-shadow: 0 0 15px #00f0ff;
+}
+
+.activity-text{
+     color: #d8d8d8;
+     font-size:.9rem;
+}
+
+.scanlines{
+     position: absolute;
+     inset: 0;
+     background: repeating-linear-gradient(to bottom,
+                 rgba(255,255,255,.03),
+                 rgba(255,255,255,.03) 1px,
+                 transparent 2px, transparent 4px);
+     opacity:.15;
+     pointer-events: none;
+}
+
+</style>
+
+<div class="holo-dashboard" />
+
+<div class="holo-widget" />
+
+<div class="scanlines"></div>
+
+<div class="widget-title" />
+
+<h3>
+Estate Analytics
+</h3>
+
+<div class="widget-status"></div>
+
+</div>
+
+<div class="holo-stat">12,842</div>
+
+<div class="holo-sub">Active visitors exploring the digital mansion experience.</div>
+
+<div class="graph" />
+
+      <div class="bar"></div>
+     
+      <div class="bar"></div>
+     
+      <div class="bar"></div>
+     
+      <div class="bar"></div>
+     
+      <div class="bar"></div>
+
+    </div>
+
+  </div>
+
+  <div class="holo-widget" />
+
+<div class="scanlines"></div>
+
+<div class="widget-title" />
+
+<h3>
+AI Core System
+</h3>
+
+<div class="widget-status"></div>
+
+</div>
+
+<div class="energy-ring" />
+
+<div class="energy-core"></div>
+
+</div>
+
+<div class="holo-sub" style="text-align:center;">
+Neural holographic assistant online and operational.</div>
+
+</div>
+
+<div class="holo-widget" />
+
+<div class="scanlines"></div>
+
+<div class="widget-title" />
+
+<h3>
+Live Activity
+</h3>
+
+<div class="widget-status"></div>
+
+</div>
+
+<div class="activity-list /">
+
+<div class="activity-item" />
+
+<div class="activity-dot"></div>
+
+<div class="activity-text">Visitor entered Velvet Room</div>
+
+</div>
+
+<div class="activity-item" />
+
+<div class="activity-dot"></div>
+
+<div class="activity-text">Creator Verse updated successfully</div>
+
+</div>
+
+<div class="activity-item" />
+
+<div class="activity-dot"></div>
+
+<div class="activity-text">Music Room audio engine active</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const widgets = document.querySelectorAll(".holo-widget");
+
+widgets.forEach((widget,index)=>{
+
+widget.animate( [
+
+ {
+      transform: "translateY(0px)"},
+
+ {
+      transform: "translateY(-10px)"},
+
+ {
+      transform: "translateY(0px)"}
+
+],
+
+{
+     duration: 4000 + index * 1200, iterations: Infinity, easing:"ease-in-out"}
+
+  );
+
+});
+
+const activityTexts = [
+     
+     "Mirror Portal synchronized",
+     "Butterfly particle system active",
+     "Neon staircase initialized",
+     "Crystal archive loaded",
+     "Moon Garden atmosphere stabilized",
+     "Wonderland AI bartender online"
+];
+
+setInterval(()=>{
+
+const items = document.querySelectorAll(".activity-text");
+
+const randomItem = items[ Math.floor(Math.random() * items.length)
+     
+ ];
+
+randomItem.innerText = activityTexts[ Math.floor(Math.random() * activityTexts.length)
+
+];
+
+},4000);
+
+</script>
