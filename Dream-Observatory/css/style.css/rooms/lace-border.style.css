@@ -2,12 +2,9 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-
   mask-image: url("lace.svg");
   -webkit-mask-image: url("lace.svg");
-
-  background: linear-gradient(
-    135deg,
+  background: linear-gradient(135deg,
     rgba(255,0,150,0.3),
     rgba(0,255,255,0.3)
   );
