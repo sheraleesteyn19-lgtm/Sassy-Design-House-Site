@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Sassy Software Design House | Spiral Navigation</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  overflow:hidden;
+  background:#050505;
+  font-family:'Poppins',sans-serif;
+}
+
+/* =========================================
+   CANVAS
+========================================= */
+
+#renderCanvas{
+  width:100%;
+  height:100vh;
+  display:block;
+}
+
+/* =========================================
+   UI OVERLAY
+========================================= */
+
+.overlay{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+/* =========================================
+   TITLE
+========================================= */
+
+.title-box{
+  position:absolute;
+  top:35px;
+  left:50%;
+  transform:translateX(-50%);
+  text-align:center;
+  z-index:20;
+}
+
+.title-box h1{
+  font-family:'Cinzel',serif;
+  font-size:3rem;
+  letter-spacing:4px;
+
+  color:#f5d48a;
+
+  text-shadow:
+  0 0 15px rgba(255,215,120,.8),
+  0 0 35px rgba(180,120,255,.4);
+}
+
+.title-box p{
+  margin-top:10px;
+  color:#ddd;
+  letter-spacing:2px;
+}
+
+/* =========================================
+   ROOM PANEL
+========================================= */
+
+.room-panel{
+  position:absolute;
+  right:40px;
+  top:50%;
+  transform:translateY(-50%);
+
+  width:320px;
+
+  padding:28px;
+
+  border-radius:28px;
+
+  background:rgba(255,255,255,.06);
+
+  backdrop-filter:blur(18px);
+
+  border:1px solid rgba(255,255,255,.1);
+
+  box-shadow:
+  0 0 30px rgba(160,120,255,.2),
+  inset 0 0 20px rgba(255,255,255,.05);
+
+  pointer-events:auto;
+}
+
+.room-panel h2{
+  color:#f4d48d;
+  font-family:'Cinzel',serif;
+  margin-bottom:15px;
+}
+
+.room-panel p{
+  color:#ddd;
+  line-height:1.7;
+  margin-bottom:20px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.portal-btn{
+  width:100%;
+  padding:14px;
+
+  border:none;
+  border-radius:14px;
+
+  cursor:pointer;
+
+  color:white;
+  font-weight:600;
+
+  background:linear-gradient(
+  135deg,
+  #ff4fd8,
+  #00e5ff);
+
+  transition:.4s;
+
+  box-shadow:
+  0 0 20px rgba(0,229,255,.3);
+}
+
+.portal-btn:hover{
+
+  transform:translateY(-3px);
+
+  box-shadow:
+  0 0 35px rgba(0,229,255,.8);
+
+}
+
+/* =========================================
+   MINI NAV
+========================================= */
+
+.room-list{
+  margin-top:20px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.room-link{
+  padding:12px;
+  border-radius:12px;
+
+  background:rgba(255,255,255,.05);
+
+  border:1px solid rgba(255,255,255,.08);
+
+  color:white;
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+.room-link:hover{
+  background:rgba(255,255,255,.12);
+
+  transform:translateX(6px);
+
+  box-shadow:
+  0 0 20px rgba(255,100,220,.4);
+}
+
+/* =========================================
+   FLOATING PARTICLES
+========================================= */
+
+.particle{
+  position:absolute;
+
+  width:4px;
+  height:4px;
+
+  border-radius:50%;
+
+  background:white;
+
+  opacity:.4;
+
+  animation:float 12s linear infinite;
+}
+
+@keyframes float{
+
+  from{
+    transform:translateY(100vh);
+  }
+
+  to{
+    transform:translateY(-100vh);
+  }
+
+}
+
+</style>
+</head>
+<body>
+
+<canvas id="renderCanvas"></canvas>
+
+<div class="overlay">
+
+  <!-- TITLE -->
+
+  <div class="title-box">
+
+    <h1>
+      SASSY SOFTWARE
+      DESIGN HOUSE
+    </h1>
+
+    <p>
+      Interactive Estate Navigation
+    </p>
+
+  </div>
+
+  <!-- ROOM PANEL -->
+
+  <div class="room-panel">
+
+    <h2 id="roomTitle">
+      Velvet Room
+    </h2>
+
+    <p id="roomDescription">
+      A cinematic velvet lounge with chandeliers,
+      floating candlelight, stained glass windows
+      and gothic luxury ambience.
+    </p>
+
+    <button class="portal-btn">
+      Enter Room
+    </button>
+
+    <div class="room-list">
+
+      <div class="room-link">
+        Velvet Room
+      </div>
+
+      <div class="room-link">
+        Mirror Room
+      </div>
+
+      <div class="room-link">
+        Music Room
+      </div>
+
+      <div class="room-link">
+        Wonderland
+      </div>
+
+      <div class="room-link">
+        Crystal Puzzle Realm
+      </div>
+
+      <div class="room-link">
+        Moon Garden
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+
+<script>
+
+/* =========================================
+   BABYLON ENGINE
+========================================= */
+
+const canvas =
+document.getElementById("renderCanvas");
+
+const engine =
+new BABYLON.Engine(canvas,true);
+
+/* =========================================
+   SCENE
+========================================= */
+
+const createScene = () => {
+
+  const scene =
+  new BABYLON.Scene(engine);
+
+  scene.clearColor =
+  new BABYLON.Color4(
+    0.02,
+    0.02,
+    0.03,
+    1
+  );
+
+  /* =====================================
+     CAMERA
+  ===================================== */
+
+  const camera =
+  new BABYLON.ArcRotateCamera(
+    "camera",
+    Math.PI / 2,
+    Math.PI / 2.6,
+    28,
+    new BABYLON.Vector3(0,8,0),
+    scene
+  );
+
+  camera.attachControl(canvas,true);
+
+  camera.lowerRadiusLimit = 18;
+  camera.upperRadiusLimit = 40;
+
+  /* =====================================
+     LIGHTS
+  ===================================== */
+
+  const hemi =
+  new BABYLON.HemisphericLight(
+    "hemi",
+    new BABYLON.Vector3(0,1,0),
+    scene
+  );
+
+  hemi.intensity = .7;
+
+  const neonLight =
+  new BABYLON.PointLight(
+    "point",
+    new BABYLON.Vector3(0,12,0),
+    scene
+  );
+
+  neonLight.diffuse =
+  new BABYLON.Color3(1,.3,.9);
+
+  neonLight.intensity = 120;
+
+  /* =====================================
+     FLOOR
+  ===================================== */
+
+  const floor =
+  BABYLON.MeshBuilder.CreateCylinder(
+    "floor",
+    {
+      diameter:38,
+      height:1,
+      tessellation:100
+    },
+    scene
+  );
+
+  floor.position.y = -.5;
+
+  const floorMat =
+  new BABYLON.StandardMaterial(
+    "floorMat",
+    scene
+  );
+
+  floorMat.diffuseColor =
+  new BABYLON.Color3(
+    0.03,
+    0.03,
+    0.04
+  );
+
+  floorMat.specularColor =
+  new BABYLON.Color3(
+    .8,
+    .8,
+    .8
+  );
+
+  floor.material = floorMat;
+
+  /* =====================================
+     CENTRAL COLUMN
+  ===================================== */
+
+  const column =
+  BABYLON.MeshBuilder.CreateCylinder(
+    "column",
+    {
+      diameter:2.5,
+      height:18,
+      tessellation:32
+    },
+    scene
+  );
+
+  column.position.y = 8;
+
+  const columnMat =
+  new BABYLON.StandardMaterial(
+    "columnMat",
+    scene
+  );
+
+  columnMat.diffuseColor =
+  new BABYLON.Color3(.1,.1,.12);
+
+  columnMat.emissiveColor =
+  new BABYLON.Color3(.05,.02,.08);
+
+  column.material = columnMat;
+
+  /* =====================================
+     SPIRAL STAIRCASE
+  ===================================== */
+
+  const totalSteps = 42;
+  const radius = 9;
+
+  const roomData = [
+    "Velvet Room",
+    "Mirror Room",
+    "Music Room",
+    "Wonderland",
+    "Puzzle Realm",
+    "Moon Garden"
+  ];
+
+  for(let i=0; i<totalSteps; i++){
+
+    const angle = i * 0.45;
+
+    const step =
+    BABYLON.MeshBuilder.CreateBox(
+      "step"+i,
+      {
+        width:4,
+        height:.5,
+        depth:1.8
+      },
+      scene
+    );
+
+    step.position = new BABYLON.Vector3(
+
+      Math.cos(angle) * radius,
+
+      i * 0.38,
+
+      Math.sin(angle) * radius
+
+    );
+
+    step.rotation.y = -angle;
+
+    const stepMat =
+    new BABYLON.StandardMaterial(
+      "stepMat"+i,
+      scene
+    );
+
+    stepMat.diffuseColor =
+    new BABYLON.Color3(
+      .05,
+      .05,
+      .05
+    );
+
+    stepMat.emissiveColor =
+    new BABYLON.Color3(
+      .03,
+      .01,
+      .05
+    );
+
+    stepMat.specularColor =
+    new BABYLON.Color3(
+      .7,
+      .7,
+      .7
+    );
+
+    step.material = stepMat;
+
+    /* ===============================
+       GOLD EDGE LIGHT
+    =============================== */
+
+    const edge =
+    BABYLON.MeshBuilder.CreateBox(
+      "edge"+i,
+      {
+        width:4.1,
+        height:.08,
+        depth:1.9
+      },
+      scene
+    );
+
+    edge.position = step.position.clone();
+
+    edge.position.y += .26;
+
+    edge.rotation.y = step.rotation.y;
+
+    const edgeMat =
+    new BABYLON.StandardMaterial(
+      "edgeMat"+i,
+      scene
+    );
+
+    edgeMat.emissiveColor =
+    new BABYLON.Color3(
+      1,
+      .8,
+      .3
+    );
+
+    edge.material = edgeMat;
+
+    /* ===============================
+       ROOM PORTALS
+    =============================== */
+
+    if(i % 7 === 0){
+
+      const portal =
+      BABYLON.MeshBuilder.CreateTorus(
+        "portal"+i,
+        {
+          diameter:2.4,
+          thickness:.2,
+          tessellation:64
+        },
+        scene
+      );
+
+      portal.position = new BABYLON.Vector3(
+
+        Math.cos(angle) * (radius + 3),
+
+        i * 0.38 + 1.8,
+
+        Math.sin(angle) * (radius + 3)
+
+      );
+
+      portal.rotation.y = angle;
+
+      const portalMat =
+      new BABYLON.StandardMaterial(
+        "portalMat"+i,
+        scene
+      );
+
+      portalMat.emissiveColor =
+      new BABYLON.Color3(
+        Math.random(),
+        .4,
+        1
+      );
+
+      portal.material = portalMat;
+
+      /* ==========================
+         FLOATING ANIMATION
+      ========================== */
+
+      scene.registerBeforeRender(()=>{
+
+        portal.rotation.z += .01;
+
+        portal.position.y +=
+        Math.sin(
+          performance.now() * .001 + i
+        ) * .003;
+
+      });
+
+    }
+
+  }
+
+  /* =====================================
+     CHANDELIER LIGHTS
+  ===================================== */
+
+  for(let i=0; i<12; i++){
+
+    const crystal =
+    BABYLON.MeshBuilder.CreateSphere(
+      "light"+i,
+      {
+        diameter:.3
+      },
+      scene
+    );
+
+    const angle = i * (Math.PI * 2 / 12);
+
+    crystal.position = new BABYLON.Vector3(
+
+      Math.cos(angle) * 12,
+
+      14,
+
+      Math.sin(angle) * 12
+
+    );
+
+    const crystalMat =
+    new BABYLON.StandardMaterial(
+      "crystalMat"+i,
+      scene
+    );
+
+    crystalMat.emissiveColor =
+    new BABYLON.Color3(
+      0,
+      .8,
+      1
+    );
+
+    crystal.material = crystalMat;
+
+  }
+
+  /* =====================================
+     FOG
+  ===================================== */
+
+  scene.fogMode =
+  BABYLON.Scene.FOGMODE_EXP;
+
+  scene.fogDensity = .015;
+
+  scene.fogColor =
+  new BABYLON.Color3(
+    .02,
+    .02,
+    .03
+  );
+
+  return scene;
+
+};
+
+const scene =
+createScene();
+
+/* =========================================
+   RENDER LOOP
+========================================= */
+
+engine.runRenderLoop(()=>{
+
+  scene.render();
+
+});
+
+window.addEventListener(
+  "resize",
+  ()=>{
+
+    engine.resize();
+
+  }
+);
+
+/* =========================================
+   FLOATING HTML PARTICLES
+========================================= */
+
+for(let i=0; i<80; i++){
+
+  const particle =
+  document.createElement("div");
+
+  particle.classList.add("particle");
+
+  particle.style.left =
+  Math.random()*100+"vw";
+
+  particle.style.animationDuration =
+  (Math.random()*10+8)+"s";
+
+  particle.style.opacity =
+  Math.random();
+
+  document.body.appendChild(particle);
+
+}
+
+/* =========================================
+   ROOM INTERACTION
+========================================= */
+
+const roomLinks =
+document.querySelectorAll(".room-link");
+
+const roomTitle =
+document.getElementById("roomTitle");
+
+const roomDescription =
+document.getElementById("roomDescription");
+
+const roomDescriptions = {
+
+  "Velvet Room":
+  "A cinematic velvet lounge with chandeliers and gothic luxury ambience.",
+
+  "Mirror Room":
+  "A glowing pearl mirror sanctuary filled with music and reflections.",
+
+  "Music Room":
+  "An enchanted symphony chamber where instruments play themselves.",
+
+  "Wonderland":
+  "A surreal fantasy cocktail realm inspired by the Mad Hatter.",
+
+  "Crystal Puzzle Realm":
+  "A magical puzzle world of melodies, crystals and hidden truths.",
+
+  "Moon Garden":
+  "A dreamlike moonlit sanctuary of butterflies, gems and glowing flowers."
+
+};
+
+roomLinks.forEach(link=>{
+
+  link.addEventListener("click",()=>{
+
+    const room =
+    link.innerText;
+
+    roomTitle.innerText = room;
+
+    roomDescription.innerText =
+    roomDescriptions[room];
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>
