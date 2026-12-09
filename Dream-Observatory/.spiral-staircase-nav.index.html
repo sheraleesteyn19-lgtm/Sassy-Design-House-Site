@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Spiral Staircase Nav</title>
+
+  <!-- Babylon.js CDN -->
+  <script src="https://cdn.babylonjs.com/babylon.js"></script>
+
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #0A0A0A;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="renderCanvas"></canvas>
+
+<script>
+const canvas = document.getElementById("renderCanvas");
+const engine = new BABYLON.Engine(canvas, true);
+
+const createScene = () => {
+  const scene = new BABYLON.Scene(engine);
+
+  // 🌌 Camera (soft orbit)
+  const camera = new BABYLON.ArcRotateCamera(
+    "camera",
+    Math.PI / 2,
+    Math.PI / 3,
+    20,
+    new BABYLON.Vector3(0, 5, 0),
+    scene
+  );
+  camera.attachControl(canvas, true);
+
+  // 💡 Lighting (soft glow)
+  const light = new BABYLON.HemisphericLight(
+    "light",
+    new BABYLON.Vector3(0, 1, 0),
+    scene
+  );
+  light.intensity = 0.8;
+
+  // ✨ Neon light accents
+  const pointLight = new BABYLON.PointLight(
+    "neon",
+    new BABYLON.Vector3(0, 10, 0),
+    scene
+  );
+  pointLight.diffuse = new BABYLON.Color3(1, 0, 1);
+  pointLight.intensity = 0.6;
+
+  // 🌀 Create spiral panels
+  const steps = 8;
+  const radius = 6;
+  const heightStep = 1.5;
+  const angleStep = Math.PI / 6;
+
+  const panels = [];
+
+  for (let i = 0; i < steps; i++) {
+    const angle = i * angleStep;
+
+    const x = Math.cos(angle) * radius;
+    const z = Math.sin(angle) * radius;
+    const y = i * heightStep;
+
+    const panel = BABYLON.MeshBuilder.CreatePlane(
+      "panel" + i,
+      { width: 3, height: 1.5 },
+      scene
+    );
+
+    panel.position = new BABYLON.Vector3(x, y, z);
+    panel.lookAt(new BABYLON.Vector3(0, y, 0));
+
+    // 🎨 Material (glass + neon vibe)
+    const mat = new BABYLON.StandardMaterial("mat" + i, scene);
+    mat.diffuseColor = new BABYLON.Color3(0.05, 0.05, 0.1);
+    mat.emissiveColor = new BABYLON.Color3(0, 0.5, 0.8);
+    mat.alpha = 0.85;
+
+    panel.material = mat;
+
+    // 🖱️ Interaction
+    panel.actionManager = new BABYLON.ActionManager(scene);
+
+    panel.actionManager.registerAction(
+      new BABYLON.ExecuteCodeAction(
+        BABYLON.ActionManager.OnPickTrigger,
+        function () {
+          panels.forEach(p => {
+            p.material.emissiveColor = new BABYLON.Color3(0, 0.5, 0.8);
+          });
+
+          panel.material.emissiveColor = new BABYLON.Color3(1, 0, 0.8);
+        }
+      )
+    );
+
+    panels.push(panel);
+  }
+
+  return scene;
+};
+
+const scene = createScene();
+
+engine.runRenderLoop(() => {
+  scene.render();
+});
+
+window.addEventListener("resize", () => {
+  engine.resize();
+});
+</script>
+
+</body>
+</html>
