@@ -1,17 +1,121 @@
 /* css/style.css */
+:root {
+  --bg-dark: #0b0f1a;
+  --teal: #00f5d4;
+  --pink: #ff2e88;
+  --purple: #7b2ff7;
+  --violet: #c77dff;
 
-:root{
---pearl-white:#FFFDFC;
---pearl-pink:#FFEFF7;
+  --glass: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.15);
+}
 
-```
---neon-blue:#00D9FF;
---electric-purple:#9D4DFF;
+/* Global */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #0f1c2e, var(--bg-dark));
+  color: white;
+  overflow-x: hidden;
+}
 
---dark:#2B2B2B;
---text:#555;
-```
+/* Metallic shimmer animation */
+@keyframes shimmer {
+  0% { background-position: -200%; }
+  100% { background-position: 200%; }
+}
 
+/* Header */
+header {
+  text-align: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #0b0f1a, #1a0f2e);
+}
+
+header h1 {
+  font-size: 2.5rem;
+  background: linear-gradient(90deg, var(--teal), var(--purple), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.tagline {
+  color: var(--violet);
+  opacity: 0.9;
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.hero h2 {
+  font-size: 2rem;
+  background: linear-gradient(90deg, var(--purple), var(--teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glass Cards */
+.projects {
+  text-align: center;
+  padding: 50px;
+}
+
+.card {
+  display: inline-block;
+  width: 260px;
+  margin: 15px;
+  padding: 25px;
+
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  backdrop-filter: blur(12px);
+
+  position: relative;
+  overflow: hidden;
+  transition: 0.4s ease;
+}
+
+/* Metallic shimmer overlay */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.2),
+    transparent
+  );
+  background-size: 200%;
+  animation: shimmer 3s infinite;
+  opacity: 0.3;
+}
+
+/* Hover Glow */
+.card:hover {
+  transform: translateY(-8px) scale(1.03);
+  border-color: var(--purple);
+  box-shadow: 0 0 25px rgba(123, 47, 247, 0.5),
+              0 0 50px rgba(0, 245, 212, 0.2);
+}
+
+/* Sections */
+.about, .contact {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  opacity: 0.6;
+  font-size: 0.9rem;
 }
 
 /* RESET */
