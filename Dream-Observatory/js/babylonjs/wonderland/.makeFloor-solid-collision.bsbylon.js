@@ -1,1 +1,0 @@
-hatterFloor.checkCollisions = true;

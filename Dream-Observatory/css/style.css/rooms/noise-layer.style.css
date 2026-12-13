@@ -1,8 +1,0 @@
-.room::before {
-  content:"";
-  position: absolute;
-  inset: 0;
-  background: url("noise.png");
-  opacity: 0.03;
-  pointer-events: none;
-}
