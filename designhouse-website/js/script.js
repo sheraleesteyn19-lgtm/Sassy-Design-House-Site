@@ -1,28 +1,21 @@
-/ js/script.js
-
+// script.js
 document.addEventListener("DOMContentLoaded", () => {
-
 ```
 console.log("Website Loaded Successfully");
 ```
-
 });
 
-/* Future Features */
-
+// Future Features 
 function scrollToTop(){
-
 ```
 window.scrollTo({
     top:0,
     behavior:"smooth"
 });
 ```
-
 }
 
 window.addEventListener("load",()=>{
-
 ```
 setTimeout(()=>{
 
@@ -37,17 +30,13 @@ setTimeout(()=>{
 
 },1200);
 ```
-
 });
 
-
 / particles
-
 const particles =
 document.getElementById("particles");
 
 for(let i=0;i<25;i++){
-
 ```
 const particle =
 document.createElement("div");
@@ -62,11 +51,9 @@ Math.random()*100+"vh";
 
 particles.appendChild(particle);
 ```
-
 }
 
 / darkmode
-
 document
 .getElementById("theme-toggle")
 .addEventListener("click",()=>{
@@ -74,11 +61,9 @@ document
 document.body.classList.toggle(
 "dark-mode"
 );
-
 });
 
 / cursor
-
 const cursor =
 document.querySelector(".cursor");
 
@@ -91,11 +76,9 @@ e.clientX+"px";
 
 cursor.style.top =
 e.clientY+"px";
-
 });
 
 function portalNavigate(url){
-
 ```
 const portal =
 document.getElementById(
@@ -110,7 +93,6 @@ setTimeout(()=>{
 
 },700);
 ```
-
 }
 
 const butterflyContainer =
@@ -119,7 +101,6 @@ document.getElementById(
 );
 
 setInterval(()=>{
-
 ```
 const butterfly =
 document.createElement("div");
@@ -137,7 +118,7 @@ butterflyContainer
 
 setTimeout(()=>{
 
-    butterfly.remove();
+ butterfly.remove();
 
 },20000);
 ```
@@ -161,7 +142,6 @@ star.style.top =
 Math.random()*100+"vh";
 
 stars.appendChild(star);
-
 }
 
 const audio =
@@ -185,9 +165,7 @@ audio.play();
 }else{
 
 audio.pause();
-
 }
-
 });
 
 document
@@ -203,9 +181,7 @@ document.getElementById(
 document.getElementById(
 "lightbox-image"
 ).src=img.src;
-
 });
-
 });
 
 document
@@ -215,6 +191,5 @@ document
 document.getElementById(
 "lightbox"
 ).style.display="none";
-
 });
 
