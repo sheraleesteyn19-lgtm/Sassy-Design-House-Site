@@ -4,7 +4,6 @@ document.addEventListener("DOMContentLoaded", () => {
 console.log("Website Loaded Successfully");
 ```
 });
-
 // Future Features 
 function scrollToTop(){
 ```
@@ -25,14 +24,13 @@ setTimeout(()=>{
     loader.style.opacity="0";
 
     setTimeout(()=>{
-        loader.style.display="none";
+    loader.style.display="none";
     },1000);
 
 },1200);
 ```
 });
-
-/ particles
+// particles
 const particles =
 document.getElementById("particles");
 
@@ -52,8 +50,7 @@ Math.random()*100+"vh";
 particles.appendChild(particle);
 ```
 }
-
-/ darkmode
+// darkmode
 document
 .getElementById("theme-toggle")
 .addEventListener("click",()=>{
@@ -89,7 +86,7 @@ portal.classList.add("active");
 
 setTimeout(()=>{
 
-    window.location.href=url;
+window.location.href=url;
 
 },700);
 ```
