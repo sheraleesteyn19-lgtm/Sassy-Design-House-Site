@@ -15,6 +15,127 @@
 --glass: rgba(255, 255, 255, 0.05);
 --border: rgba(255, 255, 255, 0.15);
 }
+.retro-text{
+  color: red;
+  font-family: 'Old Style Serif';
+  text-shadow: 0 0 10px rgba(255,0,0,0.5);
+}
+.glass{
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.neon-pink{
+  box-shadow: 0 0 12px #ff00ff, 0 0 24px #ff00ff66;
+}
+.neon-cyan {
+  box-shadow: 0 0 12px #00ffff, 0 0 24px #00ffff66;
+}
+.mirror{
+  backdrop-filter: blur(8px) brightness(1.2);
+  background: rgba(255,255,255,0.08);
+}
+.texture::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("noise.png"); /* or base64 */
+  opacity: 0.03;
+  pointer-events: none;
+}
+.silk{
+  background: linear-gradient(
+    120deg,
+    #5a0a1f 20%,
+    #8b1e3f 40%,
+    #5a0a1f 60%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 6s infinite linear;
+}
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.lace{
+  mask-image: url("lace.svg");
+  -webkit-mask-image: url("lace.svg");
+  background: linear-gradient(pink, purple);
+}
+.marble{
+  background: #0A0A0A; /* fallback */
+}
+@supports (backdrop-filter: blur(10px)) {
+  .marble {
+    background: rgba(10,10,10,0.7);
+    backdrop-filter: blur(10px);
+  }
+@supports not (backdrop-filter: blur(10px)) {
+  .glass{
+  background: rgba(0,0,0,0.85);
+  }
+.edge-glow{
+  box-shadow:
+    inset 0 0 10px rgba(255,0,255,0.2),
+    0 0 15px rgba(0,255,255,0.15);
+}
+@supports (backdrop-filter: blur(10px)) {
+/* enhanced design */
+}
+.staircase{
+  position: fixed;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  perspective: 1000px;
+}
+.staircase ul{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+.staircase li{
+  --angle: calc(var(--i) * 18deg);
+  --depth: calc(var(--i) * -40px);
+  position: absolute;
+  top: calc(var(--i) * 70px);
+  transform:
+    rotateY(var(--angle))
+    translateZ(var(--depth));
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
+.staircase li span{
+  display: block;
+  padding: 1rem 2rem;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0,255,255,0.2);
+  border-radius: 10px;
+  color: white;
+  font-family: 'Playfair Display', serif;
+  box-shadow:
+    0 0 10px rgba(255,0,255,0.2),
+    0 0 20px rgba(0,255,255,0.1);
+}
+.staircase li:hover{
+  transform:
+    rotateY(var(--angle))
+    translateZ(calc(var(--depth) + 40px))
+    scale(1.05);
+}
+.staircase li:hover span{
+  box-shadow:
+    0 0 20px rgba(255,0,255,0.4),
+    0 0 40px rgba(0,255,255,0.3);
+}
+.staircase li.active span{
+  border: 1px solid rgba(255,0,150,0.6);
+  box-shadow:
+    0 0 25px rgba(255,0,150,0.5),
+    0 0 50px rgba(0,255,255,0.3);
+}
 /* Global */
 body{
 margin: 0;
@@ -421,7 +542,30 @@ opacity: 0.6;
 <body>
   
 <nav>
-  
+<nav class="staircase">
+  <ul>
+    <li style="--i:0"><span>Home</span></li>
+    <li style="--i:1"><span>About</span></li>
+    <li style="--i:2"><span>Services</span></li>
+    <li style="--i:3"><span>Portfolio</span></li>
+    <li style="--i:4"><span>Contact</span></li>
+  </ul>
+</nav>
+<div>
+<div style="color:red;">
+<div class="room">
+<div class="ceiling"></div>
+<div class="walls">
+<div class="lace-border"></div>
+<div class="content glass">
+<h1>About Us</h1>
+<p>Welcome to the chamber...</p>
+</div>
+</div>
+<div class="floor"></div>
+<div class="curtain left silk"></div>
+<div class="curtain right silk"></div>
+</div>
 <div id="miniMap">
 <canvas id="mapCanvas"></canvas></div>
 <div class="portal-navigation">
@@ -470,6 +614,20 @@ createNeonFrostRoom();
 createAppMuseum();
 </script>
 <script>
+document.querySelectorAll('.staircase li').forEach((item, index) => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.staircase li')
+      .forEach(el => el.classList.remove('active'));
+
+    item.classList.add('active');
+
+    // Example navigation
+    const pages = ['home','about','services','portfolio','contact'];
+    document.getElementById(pages[index])
+      .scrollIntoView({ behavior: 'smooth' });
+  });
+});
+  
 const room Data = {
 
   lobby:{
@@ -909,6 +1067,1009 @@ listen(3001, () => {
 </footer>
 
 <script src="script.js"></script>
+  
+</body>
+</html>
+<!-- Staircase Page -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Spiral Staircase Nav</title>
+<!-- Babylon.js CDN -->
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<style>
+    html, body{
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #0A0A0A;
+    }
+    canvas{
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  #uiOverlay{
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+    pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+#uiOverlay.active{
+  opacity: 1;
+  pointer-events: all;
+}
+.glass-panel{
+  backdrop-filter: blur(14px);
+  background: rgba(10,10,20,0.6);
+  border: 1px solid rgba(0,255,255,0.2);
+  border-radius: 16px;
+  padding: 2rem;
+  color: white;
+  text-align: center;
+  box-shadow:
+    0 0 20px rgba(255,0,255,0.2),
+    0 0 40px rgba(0,255,255,0.1);
+}
+</style>
+</head>
+  
+<body>
+<div>
+<div id="uiOverlay" class="hidden">
+<div class="glass-panel">
+<h1 id="roomTitle">Room</h1>
+<p id="roomContent">Welcome...</p>
+<button onclick="exitRoom()">Back</button>
+</div>
+</div>
+<canvas id="renderCanvas"></canvas>
+<script>
+const canvas = document.getElementById("renderCanvas");
+const engine = new BABYLON.Engine(canvas, true);
+
+const createScene = () => {
+const scene = new BABYLON.Scene(engine);
+// 🌌 Camera
+  const camera = new BABYLON.ArcRotateCamera(
+    "camera",
+    Math.PI / 2,
+    Math.PI / 3,
+    20,
+    new BABYLON.Vector3(0, 5, 0),
+    scene
+  );
+  camera.attachControl(canvas, true);
+// 💡 Lights
+  const light = new BABYLON.HemisphericLight(
+    "light",
+    new BABYLON.Vector3(0, 1, 0),
+    scene
+  );
+
+  const neon = new BABYLON.PointLight(
+    "neon",
+    new BABYLON.Vector3(0, 10, 0),
+    scene
+  );
+  neon.diffuse = new BABYLON.Color3(1, 0, 1);
+// 🌫️ Fade overlay (portal effect)
+  const ui = BABYLON.GUI.AdvancedDynamicTexture.CreateFullscreenUI("UI");
+
+  const fade = new BABYLON.GUI.Rectangle();
+  fade.width = 1;
+  fade.height = 1;
+  fade.background = "black";
+  fade.alpha = 0;
+  ui.addControl(fade);
+// 🌀 Staircase config
+  const steps = 6;
+  const radius = 6;
+  const heightStep = 1.5;
+  const angleStep = Math.PI / 6;
+
+  const labels = ["Home", "About", "Services", "Portfolio", "Contact", "Studio"];
+
+  const panels = [];
+  const rooms = [];
+// 🏠 Create rooms (hidden initially)
+  labels.forEach((name, i) => {
+    const room = BABYLON.MeshBuilder.CreateBox(
+      "room" + i,
+      { size: 10 },
+      scene
+    );
+    room.position = new BABYLON.Vector3(0, 5, 20);
+    room.isVisible = false;
+
+    const mat = new BABYLON.StandardMaterial("roomMat" + i, scene);
+    mat.diffuseColor = new BABYLON.Color3(0.05, 0.05, 0.1);
+    mat.emissiveColor = new BABYLON.Color3(0.2, 0, 0.3);
+
+    room.material = mat;
+    rooms.push(room);
+  });
+// 🌀 Create spiral panels
+  for (let i = 0; i < steps; i++) {
+    const angle = i * angleStep;
+
+    const x = Math.cos(angle) * radius;
+    const z = Math.sin(angle) * radius;
+    const y = i * heightStep;
+
+    const panel = BABYLON.MeshBuilder.CreatePlane(
+      "panel" + i,
+      { width: 3, height: 1.5 },
+      scene
+    );
+
+    panel.position = new BABYLON.Vector3(x, y, z);
+    panel.lookAt(new BABYLON.Vector3(0, y, 0));
+// 🎨 Material
+    const mat = new BABYLON.StandardMaterial("mat" + i, scene);
+    mat.diffuseColor = new BABYLON.Color3(0.05, 0.05, 0.1);
+    mat.emissiveColor = new BABYLON.Color3(0, 0.6, 1);
+    mat.alpha = 0.85;
+// 📝 Label texture
+    const dt = new BABYLON.DynamicTexture("dt" + i, 512, scene);
+    dt.drawText(labels[i], null, 300, "bold 80px serif", "white");
+
+    mat.diffuseTexture = dt;
+    panel.material = mat;
+// 🖱️ Interaction
+    panel.actionManager = new BABYLON.ActionManager(scene);
+
+    panel.actionManager.registerAction(
+      new BABYLON.ExecuteCodeAction(
+        BABYLON.ActionManager.OnPickTrigger,
+        () => {
+          enterRoom(i, panel);
+        }
+      )
+    );
+
+    panels.push(panel);
+  }
+// 🚪 Enter room function
+  function enterRoom(index, panel) {
+// highlight clicked
+    panels.forEach(p => {
+      p.material.emissiveColor = new BABYLON.Color3(0, 0.6, 1);
+    });
+    panel.material.emissiveColor = new BABYLON.Color3(1, 0, 0.8);
+// fade out
+    BABYLON.Animation.CreateAndStartAnimation(
+      "fadeOut",
+      fade,
+      "alpha",
+      60,
+      30,
+      0,
+      1
+    );
+
+    setTimeout(() => {
+// hide all rooms
+      rooms.forEach(r => r.isVisible = false);
+// show selected room
+      rooms[index].isVisible = true;
+// move camera inside
+      camera.setTarget(rooms[index].position);
+      camera.radius = 8;
+// fade back in
+      BABYLON.Animation.CreateAndStartAnimation(
+        "fadeIn",
+        fade,
+        "alpha",
+        60,
+        30,
+        1,
+        0
+      );
+    }, 500);
+  }
+
+  return scene;
+};
+
+const scene = createScene();
+
+engine.runRenderLoop(() => {
+  scene.render();
+});
+
+window.addEventListener("resize", () => {
+  engine.resize();
+});
+const overlay = document.getElementById("uiOverlay");
+const title = document.getElementById("roomTitle");
+const content = document.getElementById("roomContent");
+
+function showOverlay(index) {
+  const labels = ["Home","About","Services","Portfolio","Contact","Studio"];
+
+  title.innerText = labels[index];
+  content.innerText = "Welcome to the " + labels[index] + " room.";
+
+  overlay.classList.add("active");
+}
+
+function exitRoom() {
+  overlay.classList.remove("active");
+
+  camera.setTarget(new BABYLON.Vector3(0,5,0));
+  camera.radius = 20;
+}
+setTimeout(() => {
+  rooms.forEach(r => r.isVisible = false);
+  rooms[index].isVisible = true;
+
+  camera.setTarget(rooms[index].position);
+  camera.radius = 8;
+
+  showOverlay(index);
+
+  BABYLON.Animation.CreateAndStartAnimation(
+    "fadeIn",
+    fade,
+    "alpha",
+    60,
+    30,
+    1,
+    0
+  );
+}, 500);
+
+const room = BABYLON.MeshBuilder.CreateBox("mirrorRoom", { size: 10 }, scene);
+room.position = new BABYLON.Vector3(0, 5, 20);
+room.isVisible = false;
+
+// 🪞 Frosted mirror material
+const mirrorMat = new BABYLON.StandardMaterial("mirrorMat", scene);
+mirrorMat.diffuseColor = new BABYLON.Color3(0.1, 0.1, 0.15);
+mirrorMat.alpha = 0.6;
+mirrorMat.emissiveColor = new BABYLON.Color3(0.2, 0.2, 0.3);
+
+// subtle reflectivity illusion
+mirrorMat.specularColor = new BABYLON.Color3(0.8, 0.8, 1);
+
+room.material = mirrorMat;
+
+const pinkLight = new BABYLON.PointLight(
+  "pink",
+  new BABYLON.Vector3(2, 6, 2),
+  scene
+);
+pinkLight.diffuse = new BABYLON.Color3(1, 0, 0.6);
+pinkLight.intensity = 1.2;
+
+const cyanLight = new BABYLON.PointLight(
+  "cyan",
+  new BABYLON.Vector3(-2, 6, -2),
+  scene
+);
+cyanLight.diffuse = new BABYLON.Color3(0, 1, 1);
+cyanLight.intensity = 1.2;
+
+const floor = BABYLON.MeshBuilder.CreateGround(
+  "floor",
+  { width: 8, height: 8 },
+  scene
+);
+
+floor.position = new BABYLON.Vector3(0, 0, 20);
+
+const floorMat = new BABYLON.StandardMaterial("floorMat", scene);
+floorMat.emissiveColor = new BABYLON.Color3(0, 0.3, 0.5);
+
+floor.material = floorMat;
+
+const floor = BABYLON.MeshBuilder.CreateGround(
+  "floor",
+  { width: 8, height: 8 },
+  scene
+);
+
+floor.position = new BABYLON.Vector3(0, 0, 20);
+
+const floorMat = new BABYLON.StandardMaterial("floorMat", scene);
+floorMat.emissiveColor = new BABYLON.Color3(0, 0.3, 0.5);
+
+floor.material = floorMat;
+
+mirrorMat.emissiveColor = new BABYLON.Color3(0.15, 0.15, 0.25);
+mirrorMat.alpha = 0.7;
+
+const room = BABYLON.MeshBuilder.CreateBox("neoRoom", { size: 12 }, scene);
+room.position = new BABYLON.Vector3(0, 6, 20);
+room.isVisible = false;
+
+// base material (dark backing)
+const baseMat = new BABYLON.StandardMaterial("baseMat", scene);
+baseMat.diffuseColor = new BABYLON.Color3(0.08, 0.05, 0.04); // oak tone shadow
+room.material = baseMat;
+
+function createFrame(size, pos) {
+  const frame = BABYLON.MeshBuilder.CreateBox("frame", size, scene);
+  frame.position = pos;
+
+  const mat = new BABYLON.StandardMaterial("oak", scene);
+  mat.diffuseColor = new BABYLON.Color3(0.4, 0.15, 0.05);
+  mat.specularColor = new BABYLON.Color3(0.2,0.1,0.05);
+
+  frame.material = mat;
+  return frame;
+}
+
+// vertical pillars
+createFrame({height:10, width:0.3, depth:0.3}, new BABYLON.Vector3(-5.5,6,20));
+createFrame({height:10, width:0.3, depth:0.3}, new BABYLON.Vector3(5.5,6,20));
+
+function createHexMirror(x, y, z) {
+  const hex = BABYLON.MeshBuilder.CreateCylinder("hex", {
+    diameter: 2,
+    height: 0.2,
+    tessellation: 6
+  }, scene);
+
+  hex.position = new BABYLON.Vector3(x, y, z);
+
+  const mat = new BABYLON.StandardMaterial("mirror", scene);
+  mat.diffuseColor = new BABYLON.Color3(0.6,0.7,0.8);
+  mat.alpha = 0.5;
+  mat.specularColor = new BABYLON.Color3(1,1,1);
+  mat.emissiveColor = new BABYLON.Color3(0.1,0.2,0.3);
+
+  hex.material = mat;
+}
+
+// grid of mirrors
+for(let i=-2;i<=2;i++){
+  for(let j=2;j<=8;j+=2){
+    createHexMirror(i*2, j, 25);
+  }
+}
+
+function createNeonSpiral(colors, offsetX) {
+  for (let i = 0; i < 20; i++) {
+    const angle = i * 0.4;
+
+    const x = Math.cos(angle) * 4 + offsetX;
+    const z = Math.sin(angle) * 4 + 20;
+    const y = 11;
+
+    const light = new BABYLON.PointLight("n"+i, new BABYLON.Vector3(x,y,z), scene);
+
+    const c = colors[i % colors.length];
+    light.diffuse = new BABYLON.Color3(c[0], c[1], c[2]);
+    light.intensity = 0.7;
+  }
+}
+
+// left spiral (warm neon chaos)
+createNeonSpiral([
+  [1,0,0], [1,1,0], [0,1,0]
+], -2);
+
+// right spiral (cool neon dream)
+createNeonSpiral([
+  [0.7,0,1], [1,0,0.6], [0,1,1]
+], 2);
+
+const floor = BABYLON.MeshBuilder.CreateGround("floor", {
+  width: 10,
+  height: 10
+}, scene);
+
+floor.position = new BABYLON.Vector3(0,0,20);
+
+const floorMat = new BABYLON.StandardMaterial("marble", scene);
+floorMat.diffuseColor = new BABYLON.Color3(0.95,0.95,0.95);
+floorMat.emissiveColor = new BABYLON.Color3(0.05,0.1,0.05);
+
+floor.material = floorMat;
+
+function couch(x,z){
+  const c = BABYLON.MeshBuilder.CreateBox("couch", {
+    width:3, height:1, depth:1
+  }, scene);
+
+  c.position = new BABYLON.Vector3(x,0.5,z);
+
+  const mat = new BABYLON.StandardMaterial("leather", scene);
+  mat.diffuseColor = new BABYLON.Color3(0,0.4,0.2);
+  mat.specularColor = new BABYLON.Color3(0.2,0.8,0.5);
+
+  c.material = mat;
+}
+
+// L shape
+couch(-2,17);
+couch(-2,19);
+couch(-1,19);
+
+const podium = BABYLON.MeshBuilder.CreateCylinder("podium", {
+  diameter: 2,
+  height: 2
+}, scene);
+
+podium.position = new BABYLON.Vector3(0,1,20);
+
+const glassMat = new BABYLON.StandardMaterial("glass", scene);
+glassMat.diffuseColor = new BABYLON.Color3(1,0.7,0.8);
+glassMat.alpha = 0.6;
+glassMat.emissiveColor = new BABYLON.Color3(0.6,0.2,0.4);
+
+podium.material = glassMat;
+
+// floating text plane
+const textPlane = BABYLON.MeshBuilder.CreatePlane("text", {
+  size: 2
+}, scene);
+
+textPlane.position = new BABYLON.Vector3(0,3,20);
+
+const dt = new BABYLON.DynamicTexture("dt", 512, scene);
+dt.drawText("READ ME", null, 300, "bold 90px serif", "white");
+
+const textMat = new BABYLON.StandardMaterial("textMat", scene);
+textMat.diffuseTexture = dt;
+textMat.emissiveColor = new BABYLON.Color3(1,0.8,0.6);
+
+textPlane.material = textMat;
+
+const spot = new BABYLON.SpotLight(
+  "spot",
+  new BABYLON.Vector3(0,10,20),
+  new BABYLON.Vector3(0,-1,0),
+  Math.PI/3,
+  2,
+  scene
+);
+
+spot.diffuse = new BABYLON.Color3(1,0.8,0.6);
+spot.intensity = 1.5;
+</script>
+
+</body>
+</html>
+<!-- Velvet Room -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Velvet Room</title>
+<!-- Babylon.js CD -->
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<style>
+ Html, body{
+   width: 100%;
+   height: 100%;
+   margin: 0;
+   overflow: hidden;
+   background: #OAOAOA;
+ }
+  canvas{
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+#uiOverlay{
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+#uiOverlay.active{
+  opacity: 1;
+  pointer-events: all;
+}
+.glass-panel{
+  backdrop-filter: blur(14px);
+  background: rgba(10,10,20,0.6);
+  border: 1px solid rgba(0,255,255,0.2);
+  border-radius: 16px;
+  padding: 2rem;
+  color: white;
+  text-align: center;
+  box-shadow:
+    0 0 20px rgba(255,0,255,0.2),
+    0 0 40px rgba(0,255,255,0.1);
+}
+</style>
+</head>
+
+<body>
+<div>
+<div id="uiOverlay" class="hidden">
+<div class="glass-panel">
+<h1 id="roomTitle">Room</h1>
+<p id="roomContent">Welcome...</p>
+<button onclick="exitRoom()">Back</button>
+</div>
+</div>
+</div>
+<canvas id="render Canvas"></canvas>
+<script>
+const overlay = document.getElementById("uiOverlay");
+const title = document.getElementById("roomTitle");
+const content = document.getElementById("roomContent");
+
+function showOverlay(index) {
+  const labels = ["Home","About","Services","Portfolio","Contact","Studio"];
+
+  title.innerText = labels[index];
+  content.innerText = "Welcome to the " + labels[index] + " room.";
+
+  overlay.classList.add("active");
+}
+
+function exitRoom() {
+  overlay.classList.remove("active");
+
+  camera.setTarget(new BABYLON.Vector3(0,5,0));
+  camera.radius = 20;
+}
+
+setTimeout(() => {
+  rooms.forEach(r => r.isVisible = false);
+  rooms[index].isVisible = true;
+
+  camera.setTarget(rooms[index].position);
+  camera.radius = 8;
+
+  showOverlay(index);
+
+  BABYLON.Animation.CreateAndStartAnimation(
+    "fadeIn",
+    fade,
+    "alpha",
+    60,
+    30,
+    1,
+    0
+  );
+}, 500);
+const velvetRoom = BABYLON.MeshBuilder.CreateBox("velvetRoom", { size: 14 }, scene);
+velvetRoom.position = new BABYLON.Vector3(0, 7, 40);
+velvetRoom.isVisible = false;
+
+const wallMat = new BABYLON.StandardMaterial("wallMat", scene);
+wallMat.diffuseColor = new BABYLON.Color3(0.02, 0.02, 0.02);
+wallMat.specularColor = new BABYLON.Color3(0.1, 0.1, 0.1);
+
+velvetRoom.material = wallMat;
+
+const floor = BABYLON.MeshBuilder.CreateGround("velvetFloor", {
+  width: 12,
+  height: 12
+}, scene);
+
+floor.position = new BABYLON.Vector3(0, 0, 40);
+
+const floorMat = new BABYLON.StandardMaterial("floorMat", scene);
+floorMat.diffuseColor = new BABYLON.Color3(0.2, 0.1, 0.05);
+floorMat.specularColor = new BABYLON.Color3(0.6, 0.6, 0.6);
+
+floor.material = floorMat;
+
+const fireBase = BABYLON.MeshBuilder.CreateBox("fireplace", {
+  width: 4, height: 3, depth: 1
+}, scene);
+
+fireBase.position = new BABYLON.Vector3(0, 1.5, 45);
+
+const fireMat = new BABYLON.StandardMaterial("fireMat", scene);
+fireMat.diffuseColor = new BABYLON.Color3(0.05,0.05,0.05);
+fireMat.emissiveColor = new BABYLON.Color3(0.2,0.1,0.05);
+
+fireBase.material = fireMat;
+
+const fireLight = new BABYLON.PointLight(
+  "fireLight",
+  new BABYLON.Vector3(0, 2, 45),
+  scene
+);
+
+fireLight.diffuse = new BABYLON.Color3(1, 0.5, 0.2);
+fireLight.intensity = 1.5;
+
+const painting = BABYLON.MeshBuilder.CreatePlane("painting", {
+  width: 3,
+  height: 4
+}, scene);
+
+painting.position = new BABYLON.Vector3(0, 5, 45);
+
+const artMat = new BABYLON.StandardMaterial("artMat", scene);
+artMat.diffuseTexture = new BABYLON.Texture("your-metgala-image.jpg", scene);
+
+painting.material = artMat;
+
+function candle(x, z, color){
+  const c = BABYLON.MeshBuilder.CreateCylinder("candle", {
+    height: 1, diameter: 0.2
+  }, scene);
+
+  c.position = new BABYLON.Vector3(x, 2.5, z);
+
+  const mat = new BABYLON.StandardMaterial("cMat", scene);
+  mat.diffuseColor = color;
+
+  c.material = mat;
+
+  const flame = new BABYLON.PointLight("flame", c.position, scene);
+  flame.diffuse = new BABYLON.Color3(1,0.7,0.3);
+  flame.intensity = 0.8;
+}
+
+// center black + side reds
+candle(-1,45,new BABYLON.Color3(0,0,0));
+candle(0,45,new BABYLON.Color3(1,0,0));
+candle(1,45,new BABYLON.Color3(1,0,0));
+
+const windowPane = BABYLON.MeshBuilder.CreatePlane("window", {
+  width: 3, height: 5
+}, scene);
+
+windowPane.position = new BABYLON.Vector3(-5, 4, 40);
+
+const glassMat = new BABYLON.StandardMaterial("glassMat", scene);
+glassMat.diffuseColor = new BABYLON.Color3(1,0.8,0.3);
+glassMat.emissiveColor = new BABYLON.Color3(0.8,0.6,0.2);
+glassMat.alpha = 0.7;
+
+windowPane.material = glassMat;
+
+function chair(x,z){
+  const seat = BABYLON.MeshBuilder.CreateBox("chair", {
+    width:1.5, height:1, depth:1.5
+  }, scene);
+
+  seat.position = new BABYLON.Vector3(x,0.5,z);
+
+  const mat = new BABYLON.StandardMaterial("velvet", scene);
+  mat.diffuseColor = new BABYLON.Color3(0.5,0,0);
+
+  seat.material = mat;
+}
+
+chair(-1.5,38);
+chair(1.5,38);
+
+const rose = BABYLON.MeshBuilder.CreateSphere("rose", {
+  diameter: 0.8
+}, scene);
+
+rose.position = new BABYLON.Vector3(4,2,40);
+
+const roseMat = new BABYLON.StandardMaterial("roseMat", scene);
+roseMat.emissiveColor = new BABYLON.Color3(0.6,0,0.8);
+
+rose.material = roseMat;
+
+scene.registerBeforeRender(() => {
+  rose.rotation.y += 0.01;
+});
+
+const scroll = BABYLON.MeshBuilder.CreatePlane("scroll", {
+  width: 2, height: 3
+}, scene);
+
+scroll.position = new BABYLON.Vector3(5,2,40);
+
+const dt = new BABYLON.DynamicTexture("scrollTex", 512, scene);
+dt.drawText("READ ME", null, 300, "bold 60px serif", "black");
+
+const scrollMat = new BABYLON.StandardMaterial("scrollMat", scene);
+scrollMat.diffuseTexture = dt;
+
+scroll.material = scrollMat;
+
+scene.registerBeforeRender(() => {
+  const t = performance.now() * 0.002;
+
+  fireLight.intensity = 1.3 + Math.sin(t * 3) * 0.2;
+  fireLight.diffuse.r = 1;
+  fireLight.diffuse.g = 0.4 + Math.sin(t * 2) * 0.1;
+});
+
+function candle(x, z, color){
+  const c = BABYLON.MeshBuilder.CreateCylinder("candle", {
+    height: 1, diameter: 0.2
+  }, scene);
+
+  c.position = new BABYLON.Vector3(x, 2.5, z);
+
+  const mat = new BABYLON.StandardMaterial("cMat", scene);
+  mat.diffuseColor = color;
+  c.material = mat;
+
+  const flame = new BABYLON.PointLight("flame", c.position, scene);
+  flame.diffuse = new BABYLON.Color3(1,0.7,0.3);
+
+  // ✨ flicker
+  scene.registerBeforeRender(() => {
+    const t = performance.now() * 0.003;
+    flame.intensity = 0.6 + Math.sin(t + x) * 0.2;
+  });
+                                                   }
+
+scene.registerBeforeRender(() => {
+  const t = performance.now() * 0.002;
+
+  rose.rotation.y += 0.01;
+  rose.material.emissiveColor = new BABYLON.Color3(
+    0.5 + Math.sin(t) * 0.1,
+    0,
+    0.8
+  );
+});
+
+const petals = new BABYLON.ParticleSystem("petals", 200, scene);
+
+petals.particleTexture = new BABYLON.Texture(
+  "https://playground.babylonjs.com/textures/flare.png",
+  scene
+);
+
+petals.emitter = rose;
+
+petals.minEmitBox = new BABYLON.Vector3(-0.2, 0, -0.2);
+petals.maxEmitBox = new BABYLON.Vector3(0.2, 0, 0.2);
+
+petals.color1 = new BABYLON.Color4(0.6, 0, 0.8, 1);
+petals.color2 = new BABYLON.Color4(0.8, 0.2, 1, 1);
+
+petals.minSize = 0.1;
+petals.maxSize = 0.3;
+
+petals.minLifeTime = 2;
+petals.maxLifeTime = 4;
+
+petals.emitRate = 20;
+
+petals.gravity = new BABYLON.Vector3(0, -1, 0);
+
+petals.direction1 = new BABYLON.Vector3(-0.5, -1, -0.5);
+petals.direction2 = new BABYLON.Vector3(0.5, -1, 0.5);
+
+petals.start();
+
+scroll.actionManager = new BABYLON.ActionManager(scene);
+
+scroll.actionManager.registerAction(
+  new BABYLON.ExecuteCodeAction(
+    BABYLON.ActionManager.OnPickTrigger,
+    () => {
+      tearScroll();
+    }
+  )
+);
+
+function tearScroll(){
+
+  // fade scroll
+  BABYLON.Animation.CreateAndStartAnimation(
+    "fadeScroll",
+    scroll.material,
+    "alpha",
+    60,
+    30,
+    1,
+    0
+  );
+
+  // ash particles
+  const ash = new BABYLON.ParticleSystem("ash", 150, scene);
+
+  ash.particleTexture = new BABYLON.Texture(
+    "https://playground.babylonjs.com/textures/flare.png",
+    scene
+  );
+
+  ash.emitter = scroll.position;
+
+  ash.color1 = new BABYLON.Color4(0.2,0.2,0.2,1);
+  ash.color2 = new BABYLON.Color4(0.5,0.5,0.5,1);
+
+  ash.minSize = 0.1;
+  ash.maxSize = 0.2;
+
+  ash.emitRate = 300;
+
+  ash.gravity = new BABYLON.Vector3(0, -2, 0);
+
+  ash.minLifeTime = 1;
+  ash.maxLifeTime = 2;
+
+  ash.start();
+
+  setTimeout(() => {
+    ash.stop();
+    scroll.dispose();
+  }, 1000);
+  }
+
+const room = BABYLON.MeshBuilder.CreateBox("mirrorRoom", { size: 10 }, scene);
+room.position = new BABYLON.Vector3(0, 5, 20);
+room.isVisible = false;
+
+// 🪞 Frosted mirror material
+const mirrorMat = new BABYLON.StandardMaterial("mirrorMat", scene);
+mirrorMat.diffuseColor = new BABYLON.Color3(0.1, 0.1, 0.15);
+mirrorMat.alpha = 0.6;
+mirrorMat.emissiveColor = new BABYLON.Color3(0.2, 0.2, 0.3);
+
+// subtle reflectivity illusion
+mirrorMat.specularColor = new BABYLON.Color3(0.8, 0.8, 1);
+
+room.material = mirrorMat;
+
+
+</script>
+
+</body>
+</html>
+<!-- Mirror Room -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Mirror Room</title>
+<!-- Babylon.js CDN -->
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<style>
+Html, body{
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #OAOAOA;
+}
+  canvas{
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+#uiOverlay{
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+#uiOverlay.active{
+  opacity: 1;
+  pointer-events: all;
+}
+.glass-panel{
+  backdrop-filter: blur(14px);
+  background: rgba(10,10,20,0.6);
+  border: 1px solid rgba(0,255,255,0.2);
+  border-radius: 16px;
+  padding: 2rem;
+  color: white;
+  text-align: center;
+  box-shadow:
+    0 0 20px rgba(255,0,255,0.2),
+    0 0 40px rgba(0,255,255,0.1);
+}
+</style>
+</head>
+
+<body>
+<div id="uiOverlay" class="hidden">
+<div class="glass-panel">
+<h1 id="roomTitle">Room</h1>
+<p id="roomContent">Welcome...</p>
+<button onclick="exitRoom()">Back</button>
+</div>
+</div>
+
+<canvas id="render Canvas"></canvas>
+<script>
+const overlay = document.getElementById("uiOverlay");
+const title = document.getElementById("roomTitle");
+const content = document.getElementById("roomContent");
+
+function showOverlay(index) {
+  const labels = ["Home","About","Services","Portfolio","Contact","Studio"];
+
+  title.innerText = labels[index];
+  content.innerText = "Welcome to the " + labels[index] + " room.";
+
+  overlay.classList.add("active");
+}
+
+function exitRoom() {
+  overlay.classList.remove("active");
+
+  camera.setTarget(new BABYLON.Vector3(0,5,0));
+  camera.radius = 20;
+}
+setTimeout(() => {
+  rooms.forEach(r => r.isVisible = false);
+  rooms[index].isVisible = true;
+
+  camera.setTarget(rooms[index].position);
+  camera.radius = 8;
+
+  showOverlay(index);
+
+  BABYLON.Animation.CreateAndStartAnimation(
+    "fadeIn",
+    fade,
+    "alpha",
+    60,
+    30,
+    1,
+    0
+  );
+}, 500);
+
+const room = BABYLON.MeshBuilder.CreateBox("mirrorRoom", { size: 10 }, scene);
+room.position = new BABYLON.Vector3(0, 5, 20);
+room.isVisible = false;
+
+// 🪞 Frosted mirror material
+const mirrorMat = new BABYLON.StandardMaterial("mirrorMat", scene);
+mirrorMat.diffuseColor = new BABYLON.Color3(0.1, 0.1, 0.15);
+mirrorMat.alpha = 0.6;
+mirrorMat.emissiveColor = new BABYLON.Color3(0.2, 0.2, 0.3);
+
+// subtle reflectivity illusion
+mirrorMat.specularColor = new BABYLON.Color3(0.8, 0.8, 1);
+
+room.material = mirrorMat;
+
+const pinkLight = new BABYLON.PointLight(
+  "pink",
+  new BABYLON.Vector3(2, 6, 2),
+  scene
+);
+pinkLight.diffuse = new BABYLON.Color3(1, 0, 0.6);
+pinkLight.intensity = 1.2;
+
+const cyanLight = new BABYLON.PointLight(
+  "cyan",
+  new BABYLON.Vector3(-2, 6, -2),
+  scene
+);
+cyanLight.diffuse = new BABYLON.Color3(0, 1, 1);
+cyanLight.intensity = 1.2;
+
+const pinkLight = new BABYLON.PointLight(
+  "pink",
+  new BABYLON.Vector3(2, 6, 2),
+  scene
+);
+pinkLight.diffuse = new BABYLON.Color3(1, 0, 0.6);
+pinkLight.intensity = 1.2;
+
+const cyanLight = new BABYLON.PointLight(
+  "cyan",
+  new BABYLON.Vector3(-2, 6, -2),
+  scene
+);
+cyanLight.diffuse = new BABYLON.Color3(0, 1, 1);
+cyanLight.intensity = 1.2;
+
+
+</script>
   
 </body>
 </html>
