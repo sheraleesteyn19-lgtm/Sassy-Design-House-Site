@@ -1,3 +1,90 @@
+Full System:
+- Spiral Navigation
+- Room System
+- Mirror World
+- Velvet Room
+- Wonderland Chaos
+- HTML Overlay System
+- Interaction Engine
+
+Mad Hatter Room/Top View Diagram:
+                  [ SKY CEILING / SUNSET ]
+
+Rule Every Room Must Have:
+- Core meshes(walls, objects) 
+- Light systems
+- Animation loop hooks
+- Interaction triggers
+
+Design Power Controls:
+- Space
+- Light
+- Interaction
+- Emotion
+        
+        🌿🍄🌹 WALL (Mushrooms + Roses + Grass)
+
+   ┌───────────────────────────────────────────────┐
+   │                                               │
+   │        🐱 Cheshire Cat on Branch              │
+   │            (elevated, left side)              │
+   │                                               │
+   │                                               │
+   │   🛋️ Dining Area         🛋️ Dining Area       │
+   │  (tables + couches)     (tables + couches)    │
+   │                                               │
+   │                                               │
+   │            🎂🔥 FLOATING CAKE CORE             │
+   │         (cards orbit anti-clockwise)          │
+   │         🃏🃏🃏🃏                                 │
+   │                                               │
+   │     🧪 Drink Me      📜 Read Me (cake text)   │
+   │                                               │
+   │                                               │
+   │ ─────────── 🍸 COCKTAIL BAR ───────────────   │
+   │       (Mad Hatter behind counter)             │
+   │                                               │
+   │   🪑 Hat Chairs      🪑 Hat Chairs            │
+   │                                               │
+   │                                               │
+   │   🦩 Flamingo Pillar        🦩 Flamingo Pillar │
+   │                                               │
+   └───────────────────────────────────────────────┘
+
+        🌿🍄🌹 WALL (Mushrooms + Roses + Grass)
+
+Flow Of Experience:
+How user moves mentally:
+1.Enters--overwhelmed(good chaos) 
+2.Notices cat--curiosity trigger
+3.Drawn to glowing cake--central interaction
+4.Drinks--world shifts
+5.Cards react--tension/play
+6.Notices Hatter--narrative anchor
+7.Airspace--lighting layer/floating
+tea-cups
+8.Side structure/Visual balance--
+flamingo pillars
+9.Front zone--Bar--mad hatter
+10.Main Interaction hub--floating cake
+--fire podium--orbiting cards--drink
+me vial
+11.Mid zone--tables + couches
+12.Curiosity pool--Cheshire cat on branch
+12.Depth and personality--mushrooms
+--grass strands--giant roses
+
+Bonus-Sideview:        
+        ☁️ Sky ceiling (sunset)
+             ☕ floating teacups
+
+     🐱 branch
+          🎂 floating cake
+              🃏 orbit cards
+
+    🪑 seating area
+
+──────────── FLOOR (cosmic marble) ────────────
 Phase 1-Real Audio Reactive System:
 - beat detection
 - smoke reacting to music
